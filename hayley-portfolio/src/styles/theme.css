@@ -1,0 +1,40 @@
+:root,
+[data-theme="light"] {
+    color-scheme: light;
+
+    --cream: #F9F5F1;
+    --surface: #E9D5D8;
+    --ink: #271E24;
+    --plum: #713449;
+    --violet: #AF7C89;
+    --lavender: #E9D5D8;
+    --acid: #E9D5D8;
+    --inverse: #F9F5F1;
+    --hero-title: #713449;
+    --line: rgba(39, 30, 36, 0.2);
+    --deep: #271E24;
+
+    --bloom: #C79AA7;
+    --local: #D6A5B5;
+    --sonder: #E9D5D8;
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --cream: #21191F;
+    --surface: #352730;
+    --ink: #F9F5F1;
+    --plum: #352730;
+    --violet: #D6A5B5;
+    --lavender: #E9D5D8;
+    --acid: #E9D5D8;
+    --inverse: #F9F5F1;
+    --hero-title: #D6A5B5;
+    --line: rgba(249, 245, 241, 0.2);
+    --deep: #171116;
+
+    --bloom: #713449;
+    --local: #5A3C48;
+    --sonder: #352730;
+}
