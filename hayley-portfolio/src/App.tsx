@@ -1,65 +1,38 @@
-import ThemeProvider from "./components/ThemeProvider/ThemeProvider";
-import ThemeToggle from "./components/ThemeToggle/ThemeToggle";
+import { Routes, Route } from 'react-router-dom';
+
+import ThemeProvider from './components/ThemeProvider/ThemeProvider';
+import Navbar from './components/Navbar/Navbar';
+
+import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
+import ProjectsPage from './pages/Projects';
+import JourneyPage from './pages/Journey';
+import ContactPage from './pages/Contact';
+
+
+import { useScrollToTop } from './hooks/useScrollToTop';
 
 function App() {
-  return (
-    <ThemeProvider>
-      <main style={{ padding: "60px" }}>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            gap: "20px",
-          }}
-        >
-          <span
-            style={{
-              fontFamily: "var(--font-mono)",
-              color: "var(--hero-title)",
-            }}
-          >
-            PERSONAL PORTFOLIO / 2026
-          </span>
 
-          <ThemeToggle />
-        </div>
+    useScrollToTop();
 
-        <h1
-          style={{
-            fontSize: "clamp(48px, 8vw, 100px)",
-            marginBottom: "0",
-          }}
-        >
-          Hayley Busuttil.
-        </h1>
+    return (
+        <ThemeProvider>
 
-        <p
-          style={{
-            fontFamily: "var(--font-display)",
-            fontStyle: "italic",
-            fontSize: "36px",
-            color: "var(--hero-title)",
-          }}
-        >
-          Creative Computing & Front-End Development
-        </p>
+            <Navbar />
 
-        <div
-          style={{
-            background: "var(--surface)",
-            border: "1px solid var(--line)",
-            borderRadius: "16px",
-            padding: "30px",
-            marginTop: "40px",
-            transition: "background var(--transition-theme)",
-          }}
-        >
-          Theme testing component
-        </div>
-      </main>
-    </ThemeProvider>
-  );
+            <Routes>
+
+                <Route path="/" element={<HomePage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/projects" element={<ProjectsPage />} />
+                <Route path="/journey" element={<JourneyPage />} />
+                <Route path="/contact" element={<ContactPage />} />
+
+            </Routes>
+
+        </ThemeProvider>
+    );
 }
 
 export default App;
