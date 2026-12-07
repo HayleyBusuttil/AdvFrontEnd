@@ -34,10 +34,6 @@ body{
         background-color var(--transition-theme);
 }
 
-body.menu-open{
-    overflow: hidden;
-}
-
 button,
 input, 
 textarea{

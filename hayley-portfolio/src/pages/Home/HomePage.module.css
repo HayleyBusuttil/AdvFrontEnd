@@ -1,0 +1,6 @@
+.home {
+    width: 100%;
+    padding-top: var(--nav-height);
+    background: var(--cream);
+}
+

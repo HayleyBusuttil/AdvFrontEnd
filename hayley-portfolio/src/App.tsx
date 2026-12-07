@@ -3,12 +3,11 @@ import { Routes, Route } from 'react-router-dom';
 import ThemeProvider from './components/ThemeProvider/ThemeProvider';
 import Navbar from './components/Navbar/Navbar';
 
-import HomePage from './pages/HomePage';
-import AboutPage from './pages/AboutPage';
-import ProjectsPage from './pages/Projects';
-import JourneyPage from './pages/Journey';
-import ContactPage from './pages/Contact';
-
+import HomePage from './pages/Home/HomePage';
+import AboutPage from './pages/About/AboutPage';
+import ProjectsPage from './pages/Projects/Projects';
+import JourneyPage from './pages/Journey/Journey';
+import ContactPage from './pages/Contact/Contact';
 
 import { useScrollToTop } from './hooks/useScrollToTop';
 

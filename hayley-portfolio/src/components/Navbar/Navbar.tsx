@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 
 import ThemeToggle from '../ThemeToggle/ThemeToggle';
@@ -9,8 +9,6 @@ import styles from './Navbar.module.css';
 function Navbar() {
 
     const [menuOpen, setMenuOpen] = useState(false);
-    const menuButtonRef = useRef<HTMLButtonElement>(null);
-
     const closeMenu = useCallback(() => {
         setMenuOpen(false);
     }, []);
@@ -36,7 +34,6 @@ function Navbar() {
                     <ThemeToggle />
                     <button
                         id="menu-toggle"
-                        ref={menuButtonRef}
                         type="button"
                         className={`
                             ${styles.menuToggle}

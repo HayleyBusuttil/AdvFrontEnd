@@ -1,0 +1,343 @@
+/* Main hero section */
+.hero {
+    position: relative;
+    min-height: max(640px, calc(100dvh - var(--nav-height)));
+    background:
+        radial-gradient(circle at 85% 70%,
+            var(--surface),
+            transparent 45%),
+        var(--cream);
+
+    color: var(--ink);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Introduction label */
+.kicker {
+    position: absolute;
+    top: 10%;
+    left: 5%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--hero-title);
+}
+
+/* Main typography */
+.title {
+    position: absolute;
+    top: 48%;
+    left: 4%;
+    z-index: 1;
+    margin: 0;
+    font-family: var(--font-primary);
+    font-size: clamp(70px, 13vw, 200px);
+    font-weight: 800;
+    line-height: 0.85;
+    letter-spacing: -0.08em;
+    color: var(--hero-title);
+    transform: translateY(-50%);
+}
+
+.word {
+    display: block;
+    overflow: hidden;
+    padding: 0.08em 0;
+}
+
+.outline {
+    margin-left: 12vw;
+
+    color: var(--cream);
+    -webkit-text-stroke: 0;
+
+    letter-spacing: 0.01em;
+    font-weight: 800;
+
+    text-shadow:
+        -1.5px -1.5px 0 var(--hero-title),
+         1.5px -1.5px 0 var(--hero-title),
+        -1.5px  1.5px 0 var(--hero-title),
+         1.5px  1.5px 0 var(--hero-title);
+
+    transform: scaleX(0.89);
+    transform-origin: left center;
+}
+/* Portrait */
+.portrait {
+    position: absolute;
+    top: 12%;
+    right: 15%;
+    z-index: 3;
+    width: clamp(220px, 23vw, 350px);
+}
+
+.portrait img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 48% 48% 4px 4px;
+    box-shadow: 0 20px 50px #00000020;
+    transition: transform 0.4s ease;
+}
+
+.portrait img:hover {
+    transform: scale(1.03) rotate(-2deg);
+}
+
+/* Decorative sphere */
+.decorations {
+    position: absolute;
+    top: 5%;
+    right: 3%;
+    width: clamp(180px, 24vw, 340px);
+    aspect-ratio: 1;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Large gradient sphere */
+.sphere {
+    position: absolute;
+    top: 20%;
+    left: 5%;
+    width: 65%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 30% 25%,
+        #F9F5F1,
+        #AF7C89 40%,
+        #713449 100%
+    );
+    box-shadow: 10px 20px 40px #71344920;
+    animation: float 6s ease-in-out infinite;
+}
+
+/* Small solid sphere */
+.smallSphere {
+    position: absolute;
+    top: 5%;
+    right: 0;
+    width: 30%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--hero-title);
+    animation: float 7s ease-in-out infinite;
+    animation-delay: -2s;
+}
+
+/* Upper outlined circle */
+.topRing {
+    position: absolute;
+    top: 0;
+    right: 18%;
+    width: 25%;
+    aspect-ratio: 1;
+    border: 1px solid var(--hero-title);
+    border-radius: 50%;
+    animation: float 8s ease-in-out infinite;
+}
+
+/* Lower outlined circle */
+.bottomRing {
+    position: absolute;
+    bottom: 8%;
+    right: 12%;
+    width: 45%;
+    aspect-ratio: 1;
+    border: 1px solid var(--hero-title);
+    border-radius: 50%;
+    animation: float 9s ease-in-out infinite;
+    animation-delay: -3s;
+}
+
+/* Decorative sparkle */
+.sparkle {
+    position: absolute;
+    bottom: 0;
+    right: 8%;
+    font-size: 24px;
+    color: var(--hero-title);
+    animation: float 5s ease-in-out infinite;
+}
+.topLeftSparkle {
+    position: absolute;
+    top: 8%;
+    left: 10%;
+
+    font-size: 18px;
+    color: var(--hero-title);
+
+    animation: float 6s ease-in-out infinite;
+    animation-delay: -1.5s;
+}
+
+/* Small decorative dot */
+.dot {
+    position: absolute;
+    bottom: 12%;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    background: var(--violet);
+    border-radius: 50%;
+}
+.topLeftDot {
+    position: absolute;
+    top: 4%;
+    left: 22%;
+
+    width: 7px;
+    height: 7px;
+
+    background: var(--violet);
+    border-radius: 50%;
+}
+
+
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* Introduction */
+.introduction {
+    position: absolute;
+    bottom: 8%;
+    left: 5%;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Call to action */
+.actions {
+    position: absolute;
+    z-index: 5;
+    right: 5%;
+    bottom: 6%;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.projectLink {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid var(--hero-title);
+    background: var(--hero-title);
+    color: var(--cream);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.5;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.projectLink svg {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+}
+
+.projectLink:hover {
+    background: transparent;
+    color: var(--hero-title);
+    transform: scale(1.05);
+}
+
+.scrollLabel {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+
+    .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        min-height: calc(100dvh - var(--nav-height));
+        padding: 40px 6%;
+    }
+
+    .kicker,
+    .title,
+    .portrait,
+    .introduction,
+    .actions {
+        position: relative;
+        inset: auto;
+    }
+
+    .title {
+        font-size: clamp(48px, 16vw, 120px);
+        transform: none;
+    }
+
+    .outline {
+        margin-left: 0;
+        -webkit-text-stroke-width: 1px;
+    }
+
+    .portrait {
+        width: min(60%, 280px);
+        align-self: flex-end;
+    }
+
+    .introduction {
+        font-size: 14px;
+    }
+
+    .actions {
+        align-self: flex-end;
+    }
+
+    .projectLink {
+        width: 100px;
+    }
+
+    .scrollLabel {
+        display: none;
+    }
+    .decorations {
+        top: 5%;
+        right: 3%;
+        width: 140px;
+    }
+
+    .sparkle {
+        font-size: 16px;
+    }
+
+    .dot {
+        width: 5px;
+        height: 5px;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .decorations * {
+        animation: none;
+    }
+}
