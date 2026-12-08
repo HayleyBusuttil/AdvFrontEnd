@@ -269,6 +269,25 @@
 }
 
 /* Responsive design */
+@media (max-width: 1024px) {
+    .title {
+        font-size: clamp(72px, 11vw, 132px);
+    }
+
+    .outline {
+        margin-left: 9vw;
+    }
+
+    .portrait {
+        right: 8%;
+        width: clamp(200px, 25vw, 280px);
+    }
+
+    .decorations {
+        width: clamp(180px, 22vw, 260px);
+    }
+}
+
 @media (max-width: 768px) {
 
     .hero {
@@ -332,6 +351,33 @@
     .dot {
         width: 5px;
         height: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        gap: 18px;
+        padding: 32px 5%;
+    }
+
+    .title {
+        font-size: clamp(48px, 15vw, 72px);
+    }
+
+    .portrait {
+        width: min(70%, 240px);
+    }
+
+    .introduction {
+        font-size: 13px;
+    }
+
+    .actions {
+        gap: 12px;
+    }
+
+    .projectLink {
+        width: 88px;
     }
 }
 

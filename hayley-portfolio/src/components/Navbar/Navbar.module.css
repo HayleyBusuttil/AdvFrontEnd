@@ -118,12 +118,6 @@
     .navbar {
         padding: 0 18px;
     }
-    .brand span {
-        display: none;
-    }
-    .brand strong {
-        font-size: 14px;
-    }
     .actions {
         gap: 8px;
     }
@@ -134,15 +128,40 @@
     }
 }
 
+@media (max-width: 480px) {
+    .navbar {
+        padding: 0 14px;
+    }
+
+    .logo {
+        width: 78px;
+    }
+
+    .actions {
+        gap: 6px;
+    }
+
+    .menuToggle {
+        min-width: 78px;
+        gap: 8px;
+        padding: 0 10px;
+        font-size: 9px;
+    }
+}
+
 @media (max-width: 380px) {
     .navbar {
         padding: 0 12px;
     }
-    .brand strong {
-        font-size: 12px;
+    .logo {
+        width: 70px;
     }
     .actions {
         gap: 6px;
+    }
+    .menuToggle {
+        min-width: 74px;
+        padding: 0 9px;
     }
 }
 

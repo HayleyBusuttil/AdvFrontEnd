@@ -153,6 +153,18 @@
     }
 }
 
+@media (max-width: 480px) {
+    .menu {
+        right: 12px;
+        width: calc(100vw - 24px);
+        padding: 14px;
+    }
+
+    .label {
+        font-size: 26px;
+    }
+}
+
 /* Accessibility */
 @media (prefers-reduced-motion: reduce) {
 
