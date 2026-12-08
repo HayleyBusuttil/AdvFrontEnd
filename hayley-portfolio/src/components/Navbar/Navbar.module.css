@@ -29,19 +29,22 @@
     text-decoration: none;
 }
 
-.brand strong {
-    font-family: var(--font-primary);
-    font-size: 16px;
-    font-weight: 800;
-    letter-spacing: -0.05em;
+.brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
 }
 
-.brand span {
-    font-family: var(--font-mono);
-    font-size: 9px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--hero-title);
+.logo {
+    width: 110px;
+    height: calc(var(--nav-height) - 12px);
+    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    .logo {
+        width: 90px;
+    }
 }
 
 /* Navigation controls */
