@@ -1,76 +1,86 @@
 .toggle {
     position: relative;
-
     display: flex;
     align-items: center;
-
     width: 76px;
     height: 40px;
     padding: 3px;
-
     border: 1px solid var(--line);
-    border-radius: 100px;
-
+    border-radius: 50px;
     background: var(--surface);
-    color: var(--hero-title);
-
     cursor: pointer;
-
     transition:
         background var(--transition-theme),
-        border-color var(--transition-theme);
+        border-color var(--transition-fast);
 }
 
+/* Sliding indicator */
 .indicator {
     position: absolute;
-
     top: 3px;
     left: 3px;
-
+    z-index: 0;
     width: 32px;
     height: 32px;
-
     border-radius: 50%;
-
-    background: var(--colour-burgundy);
-
+    background: #713449;
     transition:
         transform var(--transition-theme),
         background var(--transition-theme);
 }
 
+/* Icons */
 .icon {
     position: relative;
     z-index: 1;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 34px;
     height: 32px;
     flex-shrink: 0;
-
     transition: color var(--transition-fast);
 }
 
+.icon svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+}
+
+/* Light mode */
 .icon:nth-child(2) {
-    color: var(--colour-cream);
+    color: #F9F5F1;
 }
 
-.dark .indicator {
+.icon:nth-child(3) {
+    color: #713449;
+}
+
+/* Dark mode */
+:global([data-theme="dark"]) .indicator {
     transform: translateX(34px);
-    background: var(--colour-blush);
+    background: #D6A5B5;
 }
 
-.dark .icon:nth-child(2) {
-    color: var(--hero-title);
+:global([data-theme="dark"]) .icon:nth-child(2) {
+    color: #D6A5B5;
 }
 
-.dark .icon:nth-child(3) {
-    color: var(--colour-plum);
+:global([data-theme="dark"]) .icon:nth-child(3) {
+    color: #271E24;
 }
 
+/* Hover effect */
 .toggle:hover {
     border-color: var(--hero-title);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .toggle,
+    .indicator,
+    .icon {
+        transition: none;
+    }
 }
