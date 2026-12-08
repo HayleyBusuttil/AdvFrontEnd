@@ -1,0 +1,137 @@
+.introduction {
+    position: relative;
+    min-height: 85vh;
+    padding: 80px 8%;
+
+    background: var(--surface);
+    color: var(--ink);
+    scroll-margin-top: var(--nav-height);
+}
+
+/* Section header */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--hero-title);
+}
+
+.header span:last-child {
+    font-size: 26px;
+}
+
+/* Main heading */
+.title {
+    margin: 60px 0;
+    font-family: var(--font-primary);
+    font-size: clamp(38px, 6vw, 95px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+}
+
+.title em {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.15em;
+    color: var(--hero-title);
+}
+
+/* Main content */
+.content {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 60px;
+    padding: 30px 0 60px;
+}
+
+/* Personal details */
+.details span {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--hero-title);
+}
+
+.details p {
+    margin: 8px 0 25px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+/* Description */
+.description {
+    max-width: 650px;
+    font-size: clamp(16px, 1.5vw, 21px);
+    line-height: 1.8;
+}
+
+.description p {
+    margin: 0 0 24px;
+}
+
+/* About link */
+.aboutLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--hero-title);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--hero-title);
+    text-decoration: none;
+}
+
+.aboutLink svg {
+    transition: transform 0.3s ease;
+}
+
+.aboutLink:hover svg {
+    transform: translate(3px, -3px);
+}
+
+/* Section footer */
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--hero-title);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+    .introduction {
+        padding: 50px 6%;
+        min-height: auto;
+    }
+
+    .title {
+        margin: 40px 0;
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px 0 40px;
+    }
+
+    .details {
+        display: block;
+    }
+}

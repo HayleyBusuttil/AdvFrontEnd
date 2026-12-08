@@ -263,9 +263,19 @@
 }
 
 .scrollLabel {
+    background: transparent;
+    border: none;
+    padding: 8px 0;
+    color: var(--ink);
     font-family: var(--font-mono);
-    font-size: 9px;
+    font-size: 10px;
     letter-spacing: 1px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.scrollLabel:hover {
+    color: var(--hero-title);
 }
 
 /* Responsive design */
@@ -296,16 +306,21 @@
         align-items: flex-start;
         gap: 24px;
         min-height: calc(100dvh - var(--nav-height));
-        padding: 40px 6%;
+        padding: 40px 6% 150px;
     }
 
     .kicker,
     .title,
     .portrait,
-    .introduction,
-    .actions {
+    .introduction {
         position: relative;
         inset: auto;
+    }
+
+    .actions {
+        position: absolute;
+        right: 6%;
+        bottom: 6%;
     }
 
     .title {
@@ -325,10 +340,6 @@
 
     .introduction {
         font-size: 14px;
-    }
-
-    .actions {
-        align-self: flex-end;
     }
 
     .projectLink {
@@ -357,7 +368,7 @@
 @media (max-width: 480px) {
     .hero {
         gap: 18px;
-        padding: 32px 5%;
+        padding: 32px 5% 140px;
     }
 
     .title {
@@ -374,6 +385,7 @@
 
     .actions {
         gap: 12px;
+        right: 5%;
     }
 
     .projectLink {
