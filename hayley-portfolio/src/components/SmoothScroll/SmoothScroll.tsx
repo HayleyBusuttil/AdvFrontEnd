@@ -11,8 +11,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 function ScrollSync() {
 
-    const lenis = useLenis();
-
     useLenis(() => {
         ScrollTrigger.update(); //sync GSAP with Lenis scroll position
     });
