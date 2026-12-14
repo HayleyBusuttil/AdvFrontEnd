@@ -1,10 +1,12 @@
+import AboutIntro from "../../sections/AboutIntro/AboutIntro";
+import styles from "./AboutPage.module.css";
+
 function AboutPage() {
-    return (
-        <main className="page">
-            <h1>About Me</h1>
-            <p>Get to know the person behind the code.</p>
-        </main>
-    );
+  return (
+    <main className={styles.page}>
+      <AboutIntro />
+    </main>
+  );
 }
 
 export default AboutPage;

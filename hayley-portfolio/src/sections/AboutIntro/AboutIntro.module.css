@@ -1,0 +1,159 @@
+.intro {
+    position: relative;
+    padding: 60px 8% 80px;
+    background: var(--cream);
+    color: var(--ink);
+}
+
+/* Section header */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--hero-title);
+}
+
+.header span:last-child {
+    font-size: 26px;
+}
+
+/* Main layout */
+.content {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 10%;
+    padding-top: 60px;
+}
+
+.content>* {
+    min-width: 0;
+}
+
+/* Heading */
+.heading {
+    margin: 0 0 35px;
+    font-family: var(--font-primary);
+    font-size: clamp(44px, 6vw, 100px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+}
+
+.heading em {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.1em;
+    font-weight: 400;
+    color: var(--hero-title);
+}
+
+/* Biography */
+.lead {
+    max-width: 550px;
+    font-size: clamp(17px, 1.5vw, 22px);
+    font-weight: 500;
+    line-height: 1.7;
+}
+
+.description {
+    max-width: 550px;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Portrait */
+.portrait {
+    position: relative;
+}
+
+.portrait img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 48% 48% 8px 8px;
+}
+
+.caption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--hero-title);
+}
+
+/* Project link */
+.actions {
+    margin-top: 35px;
+}
+
+.projectLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 25px;
+    border: 1px solid var(--hero-title);
+    border-radius: 50px;
+    background: var(--hero-title);
+    color: var(--cream);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.projectLink:hover {
+    background: transparent;
+    color: var(--hero-title);
+}
+
+.projectLink:focus-visible {
+    outline: 2px solid var(--hero-title);
+    outline-offset: 4px;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+    .content {
+        gap: 5%;
+    }
+}
+
+@media (max-width: 768px) {
+    .intro {
+        padding: 35px 6% 50px;
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding-top: 40px;
+    }
+
+    .heading {
+        font-size: clamp(44px, 11vw, 80px);
+    }
+
+    .portrait {
+        width: min(80%, 350px);
+        justify-self: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .projectLink {
+        transition: none;
+    }
+}
