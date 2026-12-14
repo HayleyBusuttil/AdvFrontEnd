@@ -1,0 +1,198 @@
+.section {
+    padding: 80px 8%;
+    background: var(--cream);
+    color: var(--ink);
+}
+
+/* Section header */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--hero-title);
+}
+
+.header span:last-child {
+    font-size: 26px;
+}
+
+/* Heading */
+.heading {
+    margin: 50px 0 25px;
+    font-family: var(--font-primary);
+    font-size: clamp(42px, 6vw, 95px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.05em;
+}
+
+.heading em {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.1em;
+    font-weight: 400;
+    color: var(--hero-title);
+}
+
+.introduction {
+    max-width: 550px;
+    margin-bottom: 50px;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Experience entries */
+.experienceList {
+    border-top: 1px solid var(--line);
+}
+
+.experienceItem {
+    display: grid;
+    grid-template-columns: 0.6fr 1.5fr auto;
+    align-items: start;
+    gap: 40px;
+    padding: 40px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.category {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--hero-title);
+}
+
+.category span:first-child {
+    font-size: 25px;
+}
+
+/* Experience details */
+.details h3 {
+    margin: 0 0 10px;
+    font-size: clamp(28px, 3.5vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+}
+
+.role {
+    margin: 0 0 20px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--hero-title);
+}
+
+.description {
+    max-width: 650px;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Skill tags */
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 25px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.skills li {
+    padding: 7px 14px;
+    background: var(--surface);
+    color: var(--hero-title);
+    border: 1px solid var(--line);
+    border-radius: 50px;
+    font-size: 12px;
+}
+
+/* Decorative icons */
+.icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    background: var(--surface);
+    color: var(--hero-title);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    transition: transform 0.3s ease;
+}
+
+.experienceItem:hover .icon {
+    transform: rotate(-8deg);
+}
+
+/* Footer */
+.footer {
+    margin-top: 35px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--hero-title);
+}
+
+/* Responsive layout */
+@media (max-width: 1024px) {
+    .experienceItem {
+        gap: 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    .section {
+        padding: 50px 6%;
+    }
+
+    .heading {
+        margin-top: 35px;
+    }
+
+    .experienceItem {
+        grid-template-columns: 1fr auto;
+        gap: 20px;
+        padding: 30px 0;
+    }
+
+    .category {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .details {
+        min-width: 0;
+    }
+
+    .icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .icon svg {
+        width: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .icon {
+        transition: none;
+    }
+
+    .experienceItem:hover .icon {
+        transform: none;
+    }
+}
