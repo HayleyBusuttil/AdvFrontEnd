@@ -1,75 +1,45 @@
-# React + TypeScript + Vite
+## Technology Stack
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+| Technology | Version |
+|---|---|
+| React | 19.3.1 |
+| React DOM | 19.3.1 |
+| Vite | 8.4.1 |
+| Vite React Plugin | 6.3.1 |
+| Redux Toolkit | 2.16.0 |
+| React Redux | 9.3.1 |
+| React Router DOM | 7.18.7 |
+| Material UI | 9.6.0 |
+| Material UI Icons | 9.6.0 |
+| Emotion React | 11.14.0 |
+| Emotion Styled | 11.14.1 |
+| GSAP React | 2.1.2 |
+| Lenis | 1.3.30 |
+| Lucide React | 1.88.0 |
 
-Currently, two official plugins are available:
+## React Compiler Configuration
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+React Compiler is disabled in this project in accordance with the Advanced Front-End Development assessment requirements.
 
-## React Compiler
+The project uses the standard Vite React plugin without React Compiler integration.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The `vite.config.ts` configuration is:
 
-## Expanding the ESLint configuration
+```ts
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+export default defineConfig({
+  plugins: [react()],
+})
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+The absence of the React Compiler Babel plugin was verified using:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm list babel-plugin-react-compiler
 ```
+
+The command returned `(empty)`, confirming that the package is not installed.
+
+React Compiler will remain disabled in both baseline and optimised versions used for performance comparisons.
