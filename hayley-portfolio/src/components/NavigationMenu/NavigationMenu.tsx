@@ -89,7 +89,7 @@ function NavigationMenu({
         >
 
             <div className={styles.header}>
-                EXPLORE / INDEX
+                EXPLORE
             </div>
 
             <div className={styles.links}>
