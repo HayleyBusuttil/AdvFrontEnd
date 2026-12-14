@@ -1,6 +1,7 @@
 import FeaturedProjects from '../../sections/FeaturedProjects/FeaturedProjects';
 import Hero from '../../sections/Hero/Hero';
 import Introduction from '../../sections/Introduction/Introduction';
+import JourneyTimeline from '../../sections/JourneyTimeline/JourneyTimeline';
 import styles from './HomePage.module.css';
 
 function HomePage() {
@@ -9,6 +10,7 @@ function HomePage() {
             <Hero />
             <Introduction />
             <FeaturedProjects />
+            <JourneyTimeline />
         </main>
     );
 }
