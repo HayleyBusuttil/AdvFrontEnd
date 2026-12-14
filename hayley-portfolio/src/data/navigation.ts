@@ -8,26 +8,26 @@ export const navigationItems: NavigationItem[] = [
     {
         label: 'Home',
         id: 'home',
-        path: '/',
+        path: '/#home',
     },
     {
         label: 'About',
         id: 'about',
-        path: '/about',
+        path: '/#about',
     },
     {
         label: 'Projects',
         id: 'projects',
-        path: '/projects',
+        path: '/#projects',
     },
     {
         label: 'Journey',
         id: 'journey',
-        path: '/journey'
+        path: '/#journey',
     },
     {
         label: 'Contact',
         id: 'contact',
-        path: '/contact',
+        path: '/#contact',
     }
-]
+];

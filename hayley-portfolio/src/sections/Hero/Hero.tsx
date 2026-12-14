@@ -60,7 +60,7 @@ function Hero() {
   );
 
   return (
-    <section ref={heroRef} className={styles.hero}>
+    <section id="home" ref={heroRef} className={styles.hero}>
       {/* Introduction label */}
       <div className={`${styles.kicker} ${styles.reveal}`}>
         <span>Hi, my name is</span>
@@ -112,7 +112,7 @@ function Hero() {
           className={styles.scrollLabel}
           onClick={scrollToIntroduction}
         >
-          Scroll To Explore 
+          Scroll To Explore
         </button>
       </div>
     </section>

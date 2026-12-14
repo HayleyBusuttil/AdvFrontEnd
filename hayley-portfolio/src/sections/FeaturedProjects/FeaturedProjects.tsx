@@ -67,7 +67,7 @@ function FeaturedProjects() {
   };
 
   return (
-    <section ref={sectionRef} className={styles.featured}>
+    <section id="projects" ref={sectionRef} className={styles.featured}>
 
       {/* Section header */}
       <div className={`${styles.header} ${styles.reveal}`}>

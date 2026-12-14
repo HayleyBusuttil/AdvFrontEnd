@@ -34,7 +34,7 @@ function Introduction() {
   );
 
   return (
-    <section id="introduction" ref={sectionRef} className={styles.introduction}>
+    <section id="about" ref={sectionRef} className={styles.introduction}>
       {/* Section label */}
 
       <div className={`${styles.header} ${styles.reveal}`}>
