@@ -1,9 +1,28 @@
+import { useState } from "react";
+
 import ProjectCard from "../../components/ProjectCard/ProjectCard";
 import { projects } from "../../data/projects";
+import type { ProjectCategory } from "../../data/projects";
 
 import styles from "./Projects.module.css";
 
+type FilterCategory = "All" | ProjectCategory;
+
+const categories: FilterCategory[] = [
+  "All",
+  "Web Development",
+  "UI/UX Design",
+  "Creative Technology",
+];
+
 function Projects() {
+  const [activeCategory, setActiveCategory] = useState<FilterCategory>("All");
+
+  const filteredProjects = projects.filter(
+    (project) =>
+      activeCategory === "All" || project.category === activeCategory,
+  );
+
   return (
     <main className={styles.page}>
       <div className={styles.header}>
@@ -17,29 +36,66 @@ function Projects() {
       </h1>
 
       <p className={styles.description}>
-        A collection of projects exploring development,
-        design, research and creative technology.
-        Each project represents an opportunity to learn,
+        A collection of projects exploring development, design, research and
+        creative technology. Each project represents an opportunity to learn,
         experiment and bring an idea to life.
       </p>
 
-      <div className={styles.galleryHeader}>
-        <span>Showing {projects.length} projects</span>
+      {/* Project filters */}
+
+      <div
+        className={styles.filters}
+        role="group"
+        aria-label="Filter projects by category"
+      >
+        {categories.map((category) => (
+          <button
+            key={category}
+            type="button"
+            className={`${styles.filterButton} ${
+              activeCategory === category ? styles.active : ""
+            }`}
+            onClick={() => setActiveCategory(category)}
+            aria-pressed={activeCategory === category}
+          >
+            {category}
+          </button>
+        ))}
       </div>
 
+      {/* Results counter */}
+
+      <div className={styles.galleryHeader}>
+        <span role="status">
+          Showing {filteredProjects.length} of {projects.length} projects
+        </span>
+      </div>
+
+      {/* Project gallery */}
+
       <div className={styles.gallery}>
-        {projects.map((project, index) => (
+        {filteredProjects.map((project) => (
           <ProjectCard
             key={project.id}
             project={project}
-            index={index}
+            index={projects.indexOf(project)}
           />
         ))}
       </div>
 
-      <div className={styles.footer}>
-        Design · Develop · Experiment
-      </div>
+      {/* Empty state */}
+
+      {filteredProjects.length === 0 && (
+        <div className={styles.emptyState}>
+          <p>No projects found in this category.</p>
+
+          <button type="button" onClick={() => setActiveCategory("All")}>
+            View all projects
+          </button>
+        </div>
+      )}
+
+      <div className={styles.footer}>Design · Develop · Experiment</div>
     </main>
   );
 }
