@@ -1,0 +1,144 @@
+.page {
+  width: 100%;
+  min-height: 100dvh;
+
+  padding: calc(var(--nav-height) + 60px) 8% 80px;
+
+  background: var(--cream);
+  color: var(--ink);
+}
+
+/* Page header */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+
+  color: var(--hero-title);
+}
+
+.header span:last-child {
+  font-size: 26px;
+}
+
+/* Heading */
+
+.heading {
+  margin: 50px 0 30px;
+
+  font-family: var(--font-primary);
+  font-size: clamp(48px, 7vw, 110px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+.heading em {
+  display: block;
+
+  font-family: var(--font-display);
+  font-size: 1.1em;
+  font-weight: 400;
+
+  color: var(--hero-title);
+}
+
+/* Introduction */
+
+.description {
+  max-width: 650px;
+
+  margin: 0 0 50px;
+
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* Gallery header */
+
+.galleryHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+
+  border-bottom: 1px solid var(--line);
+
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  color: var(--hero-title);
+}
+
+/* Project gallery */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  column-gap: 35px;
+  row-gap: 60px;
+}
+
+/* Footer */
+
+.footer {
+  margin-top: 60px;
+  padding-top: 25px;
+
+  border-top: 1px solid var(--line);
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  color: var(--hero-title);
+}
+
+/* Responsive layout */
+
+@media (max-width: 1024px) {
+  .gallery {
+    column-gap: 25px;
+    row-gap: 45px;
+  }
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: calc(var(--nav-height) + 35px) 6% 50px;
+  }
+
+  .heading {
+    margin-top: 35px;
+    font-size: clamp(44px, 10vw, 80px);
+  }
+
+  .description {
+    font-size: 14px;
+    margin-bottom: 35px;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .footer {
+    margin-top: 40px;
+  }
+}
