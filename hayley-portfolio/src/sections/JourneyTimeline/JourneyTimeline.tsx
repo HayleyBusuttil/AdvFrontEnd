@@ -47,6 +47,8 @@ function JourneyTimeline() {
             id="journey"
             ref={sectionRef}
             className={styles.journey}
+            aria-labelledby="journey-heading"
+            tabIndex={-1}
         >
 
             {/* Section header */}
@@ -59,7 +61,7 @@ function JourneyTimeline() {
 
                 {/* Section introduction */}
                 <div className={`${styles.introduction} ${styles.reveal}`}>
-                    <h2 className={styles.heading}>
+                    <h2 id="journey-heading" className={styles.heading}>
                         Always
                         <em>becoming.</em>
                     </h2>
@@ -79,7 +81,7 @@ function JourneyTimeline() {
                         className={styles.aboutLink}
                     >
                         More about me
-                        <ArrowUpRight size={18} />
+                        <ArrowUpRight size={18} aria-hidden="true" />
                     </Link>
 
                 </div>
@@ -147,7 +149,6 @@ function JourneyTimeline() {
                                     id={`journey-${item.id}`}
                                     className={styles.details}
                                     inert={!isActive}
-                                    aria-hidden={!isActive}
                                 >
 
                                     <div className={styles.detailsInner}>

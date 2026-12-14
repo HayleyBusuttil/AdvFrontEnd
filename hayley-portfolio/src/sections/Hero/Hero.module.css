@@ -52,7 +52,7 @@
 .outline {
     margin-left: 12vw;
 
-    color: var(--cream);
+    color: var(--accent-contrast);
     -webkit-text-stroke: 0;
 
     letter-spacing: 0.01em;
@@ -241,7 +241,7 @@
     border-radius: 50%;
     border: 1px solid var(--hero-title);
     background: var(--hero-title);
-    color: var(--cream);
+    color: var(--accent-contrast);
     font-family: var(--font-mono);
     font-size: 10px;
     line-height: 1.5;

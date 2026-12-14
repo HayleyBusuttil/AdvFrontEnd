@@ -107,7 +107,7 @@
     border: 1px solid var(--hero-title);
     border-radius: 50px;
     background: var(--hero-title);
-    color: var(--cream);
+    color: var(--accent-contrast);
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;

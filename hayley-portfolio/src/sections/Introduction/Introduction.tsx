@@ -34,16 +34,22 @@ function Introduction() {
   );
 
   return (
-    <section id="about" ref={sectionRef} className={styles.introduction}>
+    <section
+      id="about"
+      ref={sectionRef}
+      className={styles.introduction}
+      aria-labelledby="about-heading"
+      tabIndex={-1}
+    >
       {/* Section label */}
 
       <div className={`${styles.header} ${styles.reveal}`}>
         <span>01 / A Little About Me</span>
-        <span>✦</span>
+        <span aria-hidden="true">✦</span>
       </div>
 
       {/* Main heading */}
-      <h2 className={`${styles.title} ${styles.reveal}`}>
+      <h2 id="about-heading" className={`${styles.title} ${styles.reveal}`}>
         A curious mind.
         <em>A creative eye.</em>A developer at heart.
       </h2>
@@ -71,7 +77,7 @@ function Introduction() {
 
           <Link to="/about" className={styles.aboutLink}>
             More about me
-            <ArrowUpRight size={18} />
+            <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
         </div>
       </div>

@@ -11,6 +11,7 @@
     --acid: #E9D5D8;
     --inverse: #F9F5F1;
     --hero-title: #713449;
+    --accent-contrast: #F9F5F1;
     --line: rgba(39, 30, 36, 0.2);
     --deep: #271E24;
 
@@ -31,6 +32,7 @@
     --acid: #E9D5D8;
     --inverse: #F9F5F1;
     --hero-title: #D6A5B5;
+    --accent-contrast: #271E24;
     --line: rgba(249, 245, 241, 0.2);
     --deep: #171116;
 

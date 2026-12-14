@@ -1,10 +1,10 @@
-function AboutPage() {
+function ContactPage() {
     return (
-        <main className="page">
-            <h1>About Me</h1>
-            <p>Get to know the person behind the code.</p>
+        <main id="main-content" className="page" tabIndex={-1}>
+            <h1>Contact</h1>
+            <p>Get in touch with me.</p>
         </main>
     );
 }
 
-export default AboutPage;
+export default ContactPage;

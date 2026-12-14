@@ -177,7 +177,7 @@
 /* Selected filter */
 .filterButton.active {
     background: var(--hero-title);
-    color: var(--cream);
+    color: var(--accent-contrast);
     border-color: var(--hero-title);
 }
 
@@ -201,7 +201,7 @@
 .emptyState button {
     padding: 12px 22px;
     background: var(--hero-title);
-    color: var(--cream);
+    color: var(--accent-contrast);
     border: none;
     border-radius: 50px;
     font-family: var(--font-primary);

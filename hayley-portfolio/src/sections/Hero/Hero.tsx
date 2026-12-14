@@ -17,7 +17,7 @@ function Hero() {
   const lenis = useLenis();
 
   const scrollToIntroduction = () => {
-    const section = document.getElementById("introduction");
+    const section = document.getElementById("about");
 
     if (!section) return;
 
@@ -34,6 +34,8 @@ function Hero() {
         behavior: reducedMotion ? "instant" : "smooth",
       });
     }
+
+    section.focus({ preventScroll: true });
   };
   useGSAP(
     () => {
@@ -60,17 +62,23 @@ function Hero() {
   );
 
   return (
-    <section id="home" ref={heroRef} className={styles.hero}>
+    <section
+      id="home"
+      ref={heroRef}
+      className={styles.hero}
+      aria-labelledby="home-heading"
+      tabIndex={-1}
+    >
       {/* Introduction label */}
       <div className={`${styles.kicker} ${styles.reveal}`}>
         <span>Hi, my name is</span>
       </div>
 
       {/* Main heading */}
-      <h2 className={styles.title}>
+      <h1 id="home-heading" className={styles.title}>
         <span className={styles.word}>Hayley</span>
         <span className={`${styles.word} ${styles.outline}`}>Busuttil</span>
-      </h2>
+      </h1>
 
       {/* Portrait image */}
       <div className={`${styles.portrait} ${styles.reveal}`}>
@@ -105,7 +113,7 @@ function Hero() {
             <br />
             Projects
           </span>
-          <ArrowUpRight size={20} />
+          <ArrowUpRight size={20} aria-hidden="true" />
         </Link>
         <button
           type="button"

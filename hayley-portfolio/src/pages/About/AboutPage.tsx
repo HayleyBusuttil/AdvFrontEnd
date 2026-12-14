@@ -5,7 +5,7 @@ import styles from "./AboutPage.module.css";
 
 function AboutPage() {
   return (
-    <main className={styles.page}>
+    <main id="main-content" className={styles.page} tabIndex={-1}>
       <AboutIntro />
       <Skills />
       <Experience />

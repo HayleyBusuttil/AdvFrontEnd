@@ -8,7 +8,7 @@ import styles from './HomePage.module.css';
 
 function HomePage() {
     return (
-        <main className={styles.home}>
+        <main id="main-content" className={styles.home} tabIndex={-1}>
             <Hero />
             <Introduction />
             <FeaturedProjects />

@@ -42,7 +42,7 @@
 .field input::placeholder,
 .field textarea::placeholder {
     color: var(--ink);
-    opacity: 0.6;
+    opacity: 0.7;
 }
 
 .field input:focus,
@@ -50,6 +50,12 @@
     outline: none;
     border-bottom-color: var(--hero-title);
     box-shadow: 0 1px 0 var(--hero-title);
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+    outline: 2px solid var(--hero-title);
+    outline-offset: 3px;
 }
 
 .field textarea {
@@ -68,7 +74,7 @@
     border: 1px solid var(--hero-title);
     border-radius: 50px;
     background: var(--hero-title);
-    color: var(--cream);
+    color: var(--accent-contrast);
     font-family: var(--font-primary);
     font-size: 14px;
     font-weight: 600;

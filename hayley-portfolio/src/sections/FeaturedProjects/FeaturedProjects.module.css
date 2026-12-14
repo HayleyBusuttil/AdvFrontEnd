@@ -76,7 +76,7 @@
 
 .buttons button:hover {
     background: var(--hero-title);
-    color: var(--cream);
+    color: var(--accent-contrast);
 }
 
 /* Horizontal gallery */

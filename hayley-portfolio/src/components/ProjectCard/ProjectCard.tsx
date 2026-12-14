@@ -24,7 +24,7 @@ function ProjectCard({ project, index }: ProjectCardProps) {
         )}
 
         <span className={styles.arrow}>
-          <ArrowUpRight size={22} />
+          <ArrowUpRight size={22} aria-hidden="true" />
         </span>
       </Link>
 

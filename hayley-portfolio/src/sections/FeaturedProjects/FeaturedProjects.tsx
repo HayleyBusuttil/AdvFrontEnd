@@ -67,7 +67,13 @@ function FeaturedProjects() {
   };
 
   return (
-    <section id="projects" ref={sectionRef} className={styles.featured}>
+    <section
+      id="projects"
+      ref={sectionRef}
+      className={styles.featured}
+      aria-labelledby="featured-projects-heading"
+      tabIndex={-1}
+    >
 
       {/* Section header */}
       <div className={`${styles.header} ${styles.reveal}`}>
@@ -76,7 +82,7 @@ function FeaturedProjects() {
       </div>
 
       {/* Heading */}
-      <h2 className={`${styles.heading} ${styles.reveal}`}>
+      <h2 id="featured-projects-heading" className={`${styles.heading} ${styles.reveal}`}>
         Ideas brought
         <em>to life.</em>
       </h2>
@@ -91,7 +97,7 @@ function FeaturedProjects() {
             onClick={() => scrollGallery(-1)}
             aria-label="Previous project"
           >
-            <ArrowLeft size={20} />
+            <ArrowLeft size={20} aria-hidden="true" />
           </button>
 
           <button
@@ -99,7 +105,7 @@ function FeaturedProjects() {
             onClick={() => scrollGallery(1)}
             aria-label="Next project"
           >
-            <ArrowRight size={20} />
+            <ArrowRight size={20} aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -126,7 +132,7 @@ function FeaturedProjects() {
 
         <Link to="/projects" className={styles.viewAll}>
           View all projects
-          <ArrowUpRight size={18} />
+          <ArrowUpRight size={18} aria-hidden="true" />
         </Link>
       </div>
     </section>

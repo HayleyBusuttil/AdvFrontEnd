@@ -36,6 +36,8 @@ function ContactCTA() {
             id="contact"
             ref={sectionRef}
             className={styles.contact}
+            aria-labelledby="contact-heading"
+            tabIndex={-1}
         >
 
             {/* Section header */}
@@ -55,7 +57,7 @@ function ContactCTA() {
             {/* Main content */}
             <div className={styles.content}>
                 <div className={styles.textContent}>
-                    <h2 className={`${styles.heading} ${styles.reveal}`}>
+                    <h2 id="contact-heading" className={`${styles.heading} ${styles.reveal}`}>
                         Let's create
                         <em>something</em>
                         <em>together.</em>

@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef } from "react";
 import { Link } from "react-router-dom";
 
 import ThemeToggle from "../ThemeToggle/ThemeToggle";
@@ -11,8 +11,13 @@ import logoDark from "../../assets/images/Logo_dark.png";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
   const closeMenu = useCallback(() => {
     setMenuOpen(false);
+  }, []);
+  const closeMenuAndRestoreFocus = useCallback(() => {
+    setMenuOpen(false);
+    requestAnimationFrame(() => menuToggleRef.current?.focus());
   }, []);
 
   const toggleMenu = () => {
@@ -35,6 +40,7 @@ function Navbar() {
         <div className={styles.actions}>
           <ThemeToggle />
           <button
+            ref={menuToggleRef}
             id="menu-toggle"
             type="button"
             className={`
@@ -55,7 +61,11 @@ function Navbar() {
         </div>
       </header>
 
-      <NavigationMenu isOpen={menuOpen} onClose={closeMenu} />
+      <NavigationMenu
+        isOpen={menuOpen}
+        onClose={closeMenu}
+        onEscape={closeMenuAndRestoreFocus}
+      />
     </>
   );
 }

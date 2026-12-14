@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { CSSProperties } from 'react';
 
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -12,15 +12,18 @@ import styles from './NavigationMenu.module.css';
 interface NavigationMenuProps {
     isOpen: boolean;
     onClose: () => void;
+    onEscape: () => void;
 }
 
 function NavigationMenu({
     isOpen,
     onClose,
+    onEscape,
 }: NavigationMenuProps) {
 
     const menuRef = useRef<HTMLElement>(null);
     const activeSection = useActiveSection();
+    const { pathname } = useLocation();
 
     useEffect(() => {
 
@@ -29,7 +32,7 @@ function NavigationMenu({
         const handleKeyDown = (event: KeyboardEvent) => {
 
             if (event.key === 'Escape') {
-                onClose();
+                onEscape();
             }
 
         };
@@ -74,7 +77,7 @@ function NavigationMenu({
 
         };
 
-    }, [isOpen, onClose]);
+    }, [isOpen, onClose, onEscape]);
 
     return (
         <nav
@@ -104,7 +107,9 @@ function NavigationMenu({
                             activeSection === item.id ? styles.active : ''
                         }
                         aria-current={
-                            activeSection === item.id ? 'location' : undefined
+                            pathname === '/' && activeSection === item.id
+                                ? 'location'
+                                : undefined
                         }
                         style={{
                             '--item-index': index
