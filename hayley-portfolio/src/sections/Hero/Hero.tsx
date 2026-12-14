@@ -99,7 +99,7 @@ function Hero() {
 
       {/* Call to action */}
       <div className={`${styles.actions} ${styles.reveal}`}>
-        <Link to="/projects" className={styles.projectLink}>
+        <Link to="/#projects" className={styles.projectLink}>
           <span>
             View
             <br />
