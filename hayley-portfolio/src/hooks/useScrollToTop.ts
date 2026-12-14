@@ -1,22 +1,47 @@
-import { useLayoutEffect } from 'react'
-import { useLocation } from 'react-router-dom'
-import {useLenis} from 'lenis/react'
-// This file uses the location to retrive the current URL 
-// and then uses the useLayoutEffect hook to scroll the window to 
-// the top whenever the pathname changes.
-export const useScrollToTop = () => {
-    const { pathname } = useLocation()
-    const lenis = useLenis()
+import { useLayoutEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import { useLenis } from 'lenis/react';
+
+export function useScrollToTop() {
+
+    const { pathname, hash, key } = useLocation();
+    const lenis = useLenis();
 
     useLayoutEffect(() => {
-        if (lenis) {
-            lenis.scrollTo(0, { immediate: true })
-        }else{
-            window.scrollTo({
-                top: 0,
-                left: 0,
-                behavior: 'instant',
-            });
-        }
-    }, [pathname, lenis])
+
+        const frame = requestAnimationFrame(() => {
+            const reducedMotion = window.matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            ).matches;
+
+            // Scroll to a specific homepage section
+            if (pathname === '/' && hash) {
+                const section = document.getElementById(
+                    hash.substring(1)
+                );
+                if (!section) return;
+                if (lenis) {
+                    lenis.scrollTo(section, {
+                        immediate: reducedMotion
+                    });
+                } else {
+                    section.scrollIntoView({
+                        behavior: reducedMotion ? 'instant' : 'smooth'
+                    });
+                }
+
+            } else {
+
+                // Reset scrolling when opening another page
+                if (lenis) {
+                    lenis.scrollTo(0, { immediate: true });
+                } else {
+                    window.scrollTo(0, 0);
+                }
+            }
+
+        });
+
+        return () => cancelAnimationFrame(frame);
+    }, [pathname, hash, key, lenis]);
 }

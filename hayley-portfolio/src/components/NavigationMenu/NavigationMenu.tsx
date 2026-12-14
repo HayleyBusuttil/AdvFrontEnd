@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import type { CSSProperties } from 'react';
 
-import { NavLink } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { useActiveSection } from '../../hooks/useActiveSection';
 import { ArrowUpRight } from 'lucide-react';
 
 import { navigationItems } from '../../data/navigation';
@@ -15,10 +16,11 @@ interface NavigationMenuProps {
 
 function NavigationMenu({
     isOpen,
-    onClose
+    onClose,
 }: NavigationMenuProps) {
 
     const menuRef = useRef<HTMLElement>(null);
+    const activeSection = useActiveSection();
 
     useEffect(() => {
 
@@ -35,7 +37,6 @@ function NavigationMenu({
         const handleOutsideClick = (event: PointerEvent) => {
 
             const target = event.target as Node;
-
             const menuButton = document.getElementById(
                 'menu-toggle'
             );
@@ -95,13 +96,15 @@ function NavigationMenu({
 
                 {navigationItems.map((item, index) => (
 
-                    <NavLink
+                    <Link
                         key={item.id}
                         to={item.path}
-                        end={item.path === '/'}
                         onClick={onClose}
-                        className={({ isActive }) =>
-                            isActive ? styles.active : ''
+                        className={
+                            activeSection === item.id ? styles.active : ''
+                        }
+                        aria-current={
+                            activeSection === item.id ? 'location' : undefined
                         }
                         style={{
                             '--item-index': index
@@ -121,11 +124,9 @@ function NavigationMenu({
                             className={styles.arrow}
                             aria-hidden="true"
                         />
-
-                    </NavLink>
+                    </Link>
 
                 ))}
-
             </div>
 
             <div className={styles.footer}>

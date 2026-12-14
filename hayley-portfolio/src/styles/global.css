@@ -72,6 +72,10 @@ img{
     min-height: 100vh;
 }
 
+section[id] {
+    scroll-margin-top: var(--nav-height);
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
