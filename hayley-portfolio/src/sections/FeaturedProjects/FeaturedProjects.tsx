@@ -56,9 +56,7 @@ function FeaturedProjects() {
 
     const distance = card.getBoundingClientRect().width + gap;
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     gallery.scrollBy({
       left: direction * distance,
@@ -74,7 +72,6 @@ function FeaturedProjects() {
       aria-labelledby="featured-projects-heading"
       tabIndex={-1}
     >
-
       {/* Section header */}
       <div className={`${styles.header} ${styles.reveal}`}>
         <span>02 / Selected Work</span>
@@ -92,19 +89,11 @@ function FeaturedProjects() {
         <p>Exploring the intersection of design and technology.</p>
 
         <div className={styles.buttons}>
-          <button
-            type="button"
-            onClick={() => scrollGallery(-1)}
-            aria-label="Previous project"
-          >
+          <button type="button" onClick={() => scrollGallery(-1)} aria-label="Previous project">
             <ArrowLeft size={20} aria-hidden="true" />
           </button>
 
-          <button
-            type="button"
-            onClick={() => scrollGallery(1)}
-            aria-label="Next project"
-          >
+          <button type="button" onClick={() => scrollGallery(1)} aria-label="Next project">
             <ArrowRight size={20} aria-hidden="true" />
           </button>
         </div>

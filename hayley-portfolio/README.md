@@ -1,21 +1,17 @@
 ## Technology Stack
 
-| Technology | Version |
-|---|---|
-| React | 19.3.1 |
-| React DOM | 19.3.1 |
-| Vite | 8.4.1 |
-| Vite React Plugin | 6.3.1 |
-| Redux Toolkit | 2.16.0 |
-| React Redux | 9.3.1 |
-| React Router DOM | 7.18.7 |
-| Material UI | 9.6.0 |
-| Material UI Icons | 9.6.0 |
-| Emotion React | 11.14.0 |
-| Emotion Styled | 11.14.1 |
-| GSAP React | 2.1.2 |
-| Lenis | 1.3.30 |
-| Lucide React | 1.88.0 |
+| Technology        | Version |
+| ----------------- | ------- |
+| React             | 19.3.1  |
+| React DOM         | 19.3.1  |
+| Vite              | 8.4.1   |
+| Vite React Plugin | 6.3.1   |
+| Redux Toolkit     | 2.16.0  |
+| React Redux       | 9.3.1   |
+| React Router DOM  | 7.18.7  |
+| GSAP React        | 2.1.2   |
+| Lenis             | 1.3.30  |
+| Lucide React      | 1.88.0  |
 
 ## React Compiler Configuration
 
@@ -26,12 +22,12 @@ The project uses the standard Vite React plugin without React Compiler integrati
 The `vite.config.ts` configuration is:
 
 ```ts
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [react()],
-})
+});
 ```
 
 The absence of the React Compiler Babel plugin was verified using:

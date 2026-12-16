@@ -66,13 +66,13 @@ function Introduction() {
 
         <div className={`${styles.description} ${styles.reveal}`}>
           <p>
-            I'm Hayley, a Creative Computing student with a passion for
-            front-end development, user experience and digital design.
+            I'm Hayley, a Creative Computing student with a passion for front-end development, user
+            experience and digital design.
           </p>
 
           <p>
-            I enjoy bringing ideas to life through thoughtful design, creative
-            problem-solving and meaningful digital experiences.
+            I enjoy bringing ideas to life through thoughtful design, creative problem-solving and
+            meaningful digital experiences.
           </p>
 
           <Link to="/about" className={styles.aboutLink}>

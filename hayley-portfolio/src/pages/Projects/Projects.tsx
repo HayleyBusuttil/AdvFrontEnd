@@ -19,8 +19,7 @@ function Projects() {
   const [activeCategory, setActiveCategory] = useState<FilterCategory>("All");
 
   const filteredProjects = projects.filter(
-    (project) =>
-      activeCategory === "All" || project.category === activeCategory,
+    (project) => activeCategory === "All" || project.category === activeCategory,
   );
 
   return (
@@ -36,25 +35,18 @@ function Projects() {
       </h1>
 
       <p className={styles.description}>
-        A collection of projects exploring development, design, research and
-        creative technology. Each project represents an opportunity to learn,
-        experiment and bring an idea to life.
+        A collection of projects exploring development, design, research and creative technology.
+        Each project represents an opportunity to learn, experiment and bring an idea to life.
       </p>
 
       {/* Project filters */}
 
-      <div
-        className={styles.filters}
-        role="group"
-        aria-label="Filter projects by category"
-      >
+      <div className={styles.filters} role="group" aria-label="Filter projects by category">
         {categories.map((category) => (
           <button
             key={category}
             type="button"
-            className={`${styles.filterButton} ${
-              activeCategory === category ? styles.active : ""
-            }`}
+            className={`${styles.filterButton} ${activeCategory === category ? styles.active : ""}`}
             onClick={() => setActiveCategory(category)}
             aria-pressed={activeCategory === category}
           >
@@ -75,11 +67,7 @@ function Projects() {
 
       <div className={styles.gallery}>
         {filteredProjects.map((project) => (
-          <ProjectCard
-            key={project.id}
-            project={project}
-            index={projects.indexOf(project)}
-          />
+          <ProjectCard key={project.id} project={project} index={projects.indexOf(project)} />
         ))}
       </div>
 

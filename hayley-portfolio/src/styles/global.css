@@ -4,102 +4,102 @@
 @import "./theme.css";
 
 *,
-*::before, 
+*::before,
 *::after {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
-*{
-    scrollbar-width: thin;
-    scrollbar-color: var(--violet) var(--cream);
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--violet) var(--cream);
 }
 
-html{
-    scroll-behavior: smooth;
+html {
+  scroll-behavior: smooth;
 }
 
-body{
-    margin:0;
-    min-width: 320px;
-    min-height: 100vh;
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
 
-    font-family: var(--font-primary);
-    background-color: var(--cream);
-    color: var(--ink);
+  font-family: var(--font-primary);
+  background-color: var(--cream);
+  color: var(--ink);
 
-    overflow-x: hidden;
+  overflow-x: hidden;
 
-    transition:
-        color var(--transition-theme),
-        background-color var(--transition-theme);
+  transition:
+    color var(--transition-theme),
+    background-color var(--transition-theme);
 }
 
 button,
-input, 
-textarea{
-    font: inherit;
+input,
+textarea {
+  font: inherit;
 }
 
-button{
-    cursor: pointer;
+button {
+  cursor: pointer;
 }
 
-button, 
-a{
-    -webkit-tap-highlight-color: transparent;
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
 }
 
-a{
-    color: inherit;
+a {
+  color: inherit;
 }
 
-img{
-    display: block;
-    max-width: 100%;
+img {
+  display: block;
+  max-width: 100%;
 }
 
-::selection{
-    background-color: var(--cream);
-    color: var(--ink);
+::selection {
+  background-color: var(--cream);
+  color: var(--ink);
 }
 
-:focus-visible{
-    outline: 2px solid var(--hero-title);
-    outline-offset: 2px;
+:focus-visible {
+  outline: 2px solid var(--hero-title);
+  outline-offset: 2px;
 }
 
 .skip-link {
-    position: fixed;
-    top: 8px;
-    left: 8px;
-    z-index: 200;
-    padding: 12px 16px;
-    transform: translateY(calc(-100% - 12px));
-    border-radius: 4px;
-    background: var(--hero-title);
-    color: var(--accent-contrast);
-    transition: transform 0.2s ease;
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 200;
+  padding: 12px 16px;
+  transform: translateY(calc(-100% - 12px));
+  border-radius: 4px;
+  background: var(--hero-title);
+  color: var(--accent-contrast);
+  transition: transform 0.2s ease;
 }
 
 .skip-link:focus-visible {
-    transform: translateY(0);
+  transform: translateY(0);
 }
 
-#root{
-    min-height: 100vh;
+#root {
+  min-height: 100vh;
 }
 
 section[id] {
-    scroll-margin-top: var(--nav-height);
+  scroll-margin-top: var(--nav-height);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

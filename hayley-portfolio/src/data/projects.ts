@@ -1,7 +1,4 @@
-export type ProjectCategory =
-  | "Web Development"
-  | "UI/UX Design"
-  | "Creative Technology";
+export type ProjectCategory = "Web Development" | "UI/UX Design" | "Creative Technology";
 
 export interface Project {
   id: string;

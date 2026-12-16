@@ -21,23 +21,21 @@ function AboutIntro() {
           </h1>
 
           <p className={styles.lead}>
-            Hi, I'm Hayley! I'm a curious and creative individual who loves
-            bringing ideas to life through design and technology. 
+            Hi, I'm Hayley! I'm a curious and creative individual who loves bringing ideas to life
+            through design and technology.
           </p>
 
           <p className={styles.description}>
-            I'm currently in my final year of a BSc (Hons) in Creative Computing
-            at MCAST, alongside gaining practical industry experience at MITA.
-            These experiences have helped me discover my interest in front-end
-            development and user experience, particularly in creating digital
-            experiences that are both visually engaging and intuitive to use.
+            I'm currently in my final year of a BSc (Hons) in Creative Computing at MCAST, alongside
+            gaining practical industry experience at MITA. These experiences have helped me discover
+            my interest in front-end development and user experience, particularly in creating
+            digital experiences that are both visually engaging and intuitive to use.
           </p>
 
           <p className={styles.description}>
-            Beyond the screen, my creativity extends to design, 3D printing and
-            hands-on projects. I enjoy experimenting with new ideas, challenging
-            myself and exploring different ways to turn imagination into
-            reality. I'm always looking for opportunities to learn, grow and
+            Beyond the screen, my creativity extends to design, 3D printing and hands-on projects. I
+            enjoy experimenting with new ideas, challenging myself and exploring different ways to
+            turn imagination into reality. I'm always looking for opportunities to learn, grow and
             create something meaningful.
           </p>
 

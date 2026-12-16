@@ -23,15 +23,14 @@ function Experience() {
       </h2>
 
       <p className={styles.introduction}>
-        The experiences that continue to shape my approach to design,
-        development and problem-solving.
+        The experiences that continue to shape my approach to design, development and
+        problem-solving.
       </p>
 
       <div className={styles.experienceList}>
         {experienceItems.map((item, index) => {
           const Icon =
-            experienceIcons[item.id as keyof typeof experienceIcons] ||
-            BriefcaseBusiness;
+            experienceIcons[item.id as keyof typeof experienceIcons] || BriefcaseBusiness;
 
           return (
             <article key={item.id} className={styles.experienceItem}>
@@ -61,7 +60,6 @@ function Experience() {
           );
         })}
       </div>
-
     </section>
   );
 }

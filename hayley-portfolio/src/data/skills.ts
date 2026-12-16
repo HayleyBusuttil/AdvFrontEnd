@@ -23,33 +23,16 @@ export const skillCategories: SkillCategory[] = [
   {
     id: "design",
     title: "Design & Research",
-    skills: [
-      "Figma",
-      "UI/UX Design",
-      "Prototyping",
-      "User Research",
-      "Usability Testing",
-    ],
+    skills: ["Figma", "UI/UX Design", "Prototyping", "User Research", "Usability Testing"],
   },
   {
     id: "testing",
     title: "Testing & Tools",
-    skills: [
-      "Playwright",
-      "GitHub",
-      "Azure DevOps",
-      "VS Code",
-      "Visual Studio",
-    ],
+    skills: ["Playwright", "GitHub", "Azure DevOps", "VS Code", "Visual Studio"],
   },
   {
     id: "creative",
     title: "Creative Technology",
-    skills: [
-      "Unity",
-      "XR Development",
-      "Python",
-      "3D Printing",
-    ],
+    skills: ["Unity", "XR Development", "Python", "3D Printing"],
   },
 ];

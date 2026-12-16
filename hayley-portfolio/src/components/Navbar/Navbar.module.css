@@ -1,188 +1,186 @@
 .navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 80;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    height: var(--nav-height);
-    padding: 0 34px;
-    background: color-mix(in srgb,
-            var(--cream) 88%,
-            transparent);
-    backdrop-filter: blur(16px);
-    color: var(--ink);
-    border-bottom: 1px solid var(--line);
-    transition:
-        color var(--transition-theme),
-        background-color var(--transition-theme),
-        border-color var(--transition-theme);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: var(--nav-height);
+  padding: 0 34px;
+  background: color-mix(in srgb, var(--cream) 88%, transparent);
+  backdrop-filter: blur(16px);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  transition:
+    color var(--transition-theme),
+    background-color var(--transition-theme),
+    border-color var(--transition-theme);
 }
 
 /* Personal branding */
 .brand {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-decoration: none;
 }
 
 .brand {
-    display: flex;
-    align-items: center;
-    text-decoration: none;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
 }
 
 .logo {
-    width: 110px;
-    height: calc(var(--nav-height) - 12px);
-    object-fit: contain;
+  width: 110px;
+  height: calc(var(--nav-height) - 12px);
+  object-fit: contain;
 }
 
 @media (max-width: 768px) {
-    .logo {
-        width: 90px;
-    }
+  .logo {
+    width: 90px;
+  }
 }
 
 /* Navigation controls */
 .actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .menuToggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    min-width: 105px;
-    height: 42px;
-    padding: 0 16px;
-    border: 1px solid var(--line);
-    border-radius: 50px;
-    background: transparent;
-    color: var(--ink);
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    transition:
-        background var(--transition-fast),
-        border-color var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-width: 105px;
+  height: 42px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 50px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
 .menuToggle:hover {
-    border-color: var(--hero-title);
-    background: var(--surface);
+  border-color: var(--hero-title);
+  background: var(--surface);
 }
 
 /* Animated hamburger icon */
 .menuLines {
-    position: relative;
-    width: 16px;
-    height: 12px;
+  position: relative;
+  width: 16px;
+  height: 12px;
 }
 
 .menuLines i {
-    position: absolute;
-    left: 0;
-    width: 16px;
-    height: 1px;
-    background: currentColor;
-    transition: transform 0.3s ease;
+  position: absolute;
+  left: 0;
+  width: 16px;
+  height: 1px;
+  background: currentColor;
+  transition: transform 0.3s ease;
 }
 
 .menuLines i:first-child {
-    top: 3px;
+  top: 3px;
 }
 
 .menuLines i:last-child {
-    top: 9px;
+  top: 9px;
 }
 
 .menuToggle:hover .menuLines i:first-child {
-    transform: translateX(3px);
+  transform: translateX(3px);
 }
 
 .menuToggle:hover .menuLines i:last-child {
-    transform: translateX(-3px);
+  transform: translateX(-3px);
 }
 
 /* Responsive styling */
 @media (max-width: 768px) {
-    .navbar {
-        padding: 0 18px;
-    }
-    .actions {
-        gap: 8px;
-    }
-    .menuToggle {
-        min-width: 82px;
-        padding: 0 12px;
-        gap: 10px;
-    }
+  .navbar {
+    padding: 0 18px;
+  }
+  .actions {
+    gap: 8px;
+  }
+  .menuToggle {
+    min-width: 82px;
+    padding: 0 12px;
+    gap: 10px;
+  }
 }
 
 @media (max-width: 480px) {
-    .navbar {
-        padding: 0 14px;
-    }
+  .navbar {
+    padding: 0 14px;
+  }
 
-    .logo {
-        width: 78px;
-    }
+  .logo {
+    width: 78px;
+  }
 
-    .actions {
-        gap: 6px;
-    }
+  .actions {
+    gap: 6px;
+  }
 
-    .menuToggle {
-        min-width: 78px;
-        gap: 8px;
-        padding: 0 10px;
-        font-size: 9px;
-    }
+  .menuToggle {
+    min-width: 78px;
+    gap: 8px;
+    padding: 0 10px;
+    font-size: 9px;
+  }
 }
 
 @media (max-width: 380px) {
-    .navbar {
-        padding: 0 12px;
-    }
-    .logo {
-        width: 70px;
-    }
-    .actions {
-        gap: 6px;
-    }
-    .menuToggle {
-        min-width: 74px;
-        padding: 0 9px;
-    }
+  .navbar {
+    padding: 0 12px;
+  }
+  .logo {
+    width: 70px;
+  }
+  .actions {
+    gap: 6px;
+  }
+  .menuToggle {
+    min-width: 74px;
+    padding: 0 9px;
+  }
 }
 
 /* Animation for the menu icon into a close icon */
 .menuOpen {
-    background: var(--surface);
-    border-color: var(--hero-title);
+  background: var(--surface);
+  border-color: var(--hero-title);
 }
 
 .menuOpen .menuLines i:first-child {
-    top: 50%;
-    transform: translateY(-50%) rotate(45deg);
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
 }
 
 .menuOpen .menuLines i:last-child {
-    top: 50%;
-    transform: translateY(-50%) rotate(-45deg);
+  top: 50%;
+  transform: translateY(-50%) rotate(-45deg);
 }
 
 .menuLines i {
-    transition:
-        transform 0.3s ease,
-        top 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    top 0.3s ease;
 }

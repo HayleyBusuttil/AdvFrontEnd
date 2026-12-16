@@ -21,9 +21,7 @@ function Hero() {
 
     if (!section) return;
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (lenis) {
       lenis.scrollTo(section, {
@@ -100,8 +98,8 @@ function Hero() {
       {/* Introduction */}
       <div className={`${styles.introduction} ${styles.reveal}`}>
         <p>
-          I'm a passionate web developer based in Malta, specializing in
-          creating engaging and user-friendly digital experiences.
+          I'm a passionate web developer based in Malta, specializing in creating engaging and
+          user-friendly digital experiences.
         </p>
       </div>
 
@@ -115,11 +113,7 @@ function Hero() {
           </span>
           <ArrowUpRight size={20} aria-hidden="true" />
         </Link>
-        <button
-          type="button"
-          className={styles.scrollLabel}
-          onClick={scrollToIntroduction}
-        >
+        <button type="button" className={styles.scrollLabel} onClick={scrollToIntroduction}>
           Scroll To Explore
         </button>
       </div>

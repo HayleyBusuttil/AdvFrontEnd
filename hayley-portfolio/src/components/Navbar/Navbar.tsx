@@ -61,11 +61,7 @@ function Navbar() {
         </div>
       </header>
 
-      <NavigationMenu
-        isOpen={menuOpen}
-        onClose={closeMenu}
-        onEscape={closeMenuAndRestoreFocus}
-      />
+      <NavigationMenu isOpen={menuOpen} onClose={closeMenu} onEscape={closeMenuAndRestoreFocus} />
     </>
   );
 }

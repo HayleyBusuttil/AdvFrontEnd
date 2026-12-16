@@ -17,8 +17,8 @@ function Skills() {
       </h2>
 
       <p className={styles.description}>
-        A growing collection of technologies, creative tools and practices that
-        help me bring ideas to life.
+        A growing collection of technologies, creative tools and practices that help me bring ideas
+        to life.
       </p>
 
       <div className={styles.grid}>
@@ -26,7 +26,6 @@ function Skills() {
           <SkillCard key={category.id} category={category} index={index} />
         ))}
       </div>
-
     </section>
   );
 }

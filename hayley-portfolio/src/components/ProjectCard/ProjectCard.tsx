@@ -14,11 +14,7 @@ function ProjectCard({ project, index }: ProjectCardProps) {
     <article className={styles.card}>
       <Link to="/projects" className={styles.preview}>
         {project.image ? (
-          <img
-            src={project.image}
-            alt={`${project.title} project preview`}
-            loading="lazy"
-          />
+          <img src={project.image} alt={`${project.title} project preview`} loading="lazy" />
         ) : (
           <span className={styles.placeholder}>{project.title}</span>
         )}

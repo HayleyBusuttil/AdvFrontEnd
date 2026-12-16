@@ -16,8 +16,7 @@ const categoryIcons = {
 };
 
 function SkillCard({ category, index }: SkillCardProps) {
-  const Icon =
-    categoryIcons[category.id as keyof typeof categoryIcons] || Code2;
+  const Icon = categoryIcons[category.id as keyof typeof categoryIcons] || Code2;
 
   return (
     <article className={styles.card}>
