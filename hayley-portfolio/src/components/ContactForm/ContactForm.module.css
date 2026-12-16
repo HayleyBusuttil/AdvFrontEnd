@@ -100,6 +100,31 @@
   transform: translate(3px, -3px);
 }
 
+.error {
+  margin: 0;
+  font-size: 13px;
+  color: #b3261e;
+}
+
+.success {
+  margin: 0;
+  font-weight: 600;
+  color: var(--hero-title);
+}
+
+.success:empty {
+  display: none;
+}
+
+.field [aria-invalid="true"] {
+  border-bottom-color: #b3261e;
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 @media (max-width: 768px) {
   .form {
     padding: 10px 0;
