@@ -1,16 +1,23 @@
-import { useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 
 import ThemeProvider from "./components/ThemeProvider/ThemeProvider";
 import Navbar from "./components/Navbar/Navbar";
+import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary";
+import PageLoader from "./components/PageLoader/PageLoader";
 
+// Home is the landing page, so it loads normally (users always need it first).
 import HomePage from "./pages/Home/HomePage";
-import AboutPage from "./pages/About/AboutPage";
-import ProjectsPage from "./pages/Projects/Projects";
-import JourneyPage from "./pages/Journey/Journey";
-import ContactPage from "./pages/Contact/Contact";
 
 import { useScrollToTop } from "./hooks/useScrollToTop";
+
+// Route-level code splitting: each page below becomes its own JS file
+// and is only downloaded when the user visits that route.
+const AboutPage = lazy(() => import("./pages/About/AboutPage"));
+const ProjectsPage = lazy(() => import("./pages/Projects/Projects"));
+const JourneyPage = lazy(() => import("./pages/Journey/Journey"));
+const ContactPage = lazy(() => import("./pages/Contact/Contact"));
+const NotFoundPage = lazy(() => import("./pages/NotFound/NotFound"));
 
 const pageTitles: Record<string, string> = {
   "/": "Home",
@@ -46,15 +53,25 @@ function App() {
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
+
+      {/* Navbar stays outside Suspense/ErrorBoundary so the menu is always available */}
       <Navbar />
 
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/projects" element={<ProjectsPage />} />
-        <Route path="/journey" element={<JourneyPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-      </Routes>
+      {/* ErrorBoundary: shows a friendly message if a lazy page fails to load */}
+      <ErrorBoundary>
+        {/* Suspense: shows the PageLoader while a lazy page is downloading */}
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/journey" element={<JourneyPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            {/* Any URL that matched nothing above */}
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
+      </ErrorBoundary>
     </ThemeProvider>
   );
 }

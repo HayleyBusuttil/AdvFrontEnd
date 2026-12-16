@@ -1,8 +1,9 @@
+import Contact from "../../sections/Contact/Contact";
+
 function ContactPage() {
   return (
-    <main id="main-content" className="page" tabIndex={-1}>
-      <h1>Contact</h1>
-      <p>Get in touch with me.</p>
+    <main id="main-content" tabIndex={-1}>
+      <Contact />
     </main>
   );
 }
