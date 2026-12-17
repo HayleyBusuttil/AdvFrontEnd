@@ -9,6 +9,10 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
+    "test": "vitest --project unit",
+    "test:run": "vitest run --project unit",
+    "test:ui": "vitest --ui --project unit",
+    "test:stories": "vitest run --project storybook",
     "build-storybook": "storybook build",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
