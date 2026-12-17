@@ -7,6 +7,7 @@ import { playwright } from "@vitest/browser-playwright";
 // https://vite.dev/config/
 // React Compiler is NOT enabled: react() is used without the compiler plugin.
 export default defineConfig({
+  base: process.env.BASE_PATH ?? "/",
   plugins: [react()],
   test: {
     projects: [
