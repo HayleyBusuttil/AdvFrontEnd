@@ -8,8 +8,10 @@ import PageLoader from "./components/PageLoader/PageLoader";
 
 // Home is the landing page, so it loads normally (users always need it first).
 import HomePage from "./pages/Home/HomePage";
-
 import { useScrollToTop } from "./hooks/useScrollToTop";
+
+import { useAppDispatch } from "./store/hooks";
+import { fetchProjects } from "./store/ProjetSlice";
 
 // Route-level code splitting: each page below becomes its own JS file
 // and is only downloaded when the user visits that route.
@@ -55,6 +57,12 @@ function App() {
 
     previousLocation.current = { pathname, hash };
   }, [pathname, hash]);
+
+  const dispatch = useAppDispatch();
+
+useEffect(() => {
+  dispatch(fetchProjects());
+}, [dispatch]);
 
   return (
     <ThemeProvider>

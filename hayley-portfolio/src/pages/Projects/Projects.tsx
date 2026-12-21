@@ -1,12 +1,9 @@
-import { useState } from "react";
-
 import ProjectCard from "../../components/ProjectCard/ProjectCard";
-import { projects } from "../../data/projects";
-import type { ProjectCategory } from "../../data/projects";
-
 import styles from "./Projects.module.css";
 
-type FilterCategory = "All" | ProjectCategory;
+import {useAppDispatch, useAppSelector} from "../../store/hooks";
+import {fetchProjects, setActiveCategory,} from "../../store/ProjetSlice";
+import type { FilterCategory } from "../../store/ProjetSlice";
 
 const categories: FilterCategory[] = [
   "All",
@@ -16,7 +13,23 @@ const categories: FilterCategory[] = [
 ];
 
 function Projects() {
-  const [activeCategory, setActiveCategory] = useState<FilterCategory>("All");
+  const dispatch = useAppDispatch();
+
+  const projects = useAppSelector(
+    (state) => state.projects.items,
+  );
+
+  const activeCategory = useAppSelector(
+    (state) => state.projects.activeCategory,
+  );
+
+  const status = useAppSelector(
+    (state) => state.projects.status,
+  );
+
+  const error = useAppSelector(
+    (state) => state.projects.error,
+  );
 
   const filteredProjects = projects.filter(
     (project) => activeCategory === "All" || project.category === activeCategory,
@@ -47,7 +60,7 @@ function Projects() {
             key={category}
             type="button"
             className={`${styles.filterButton} ${activeCategory === category ? styles.active : ""}`}
-            onClick={() => setActiveCategory(category)}
+            onClick={() => dispatch(setActiveCategory(category))}
             aria-pressed={activeCategory === category}
           >
             {category}
@@ -63,8 +76,24 @@ function Projects() {
         </span>
       </div>
 
-      {/* Project gallery */}
+      {(status === "idle" || status === "loading") && (
+        <p role="status">Loading projects...</p>
+      )}
 
+      {status === "failed" && (
+        <div className={styles.emptyState}>
+          <p role="alert">{error}</p>
+
+          <button
+            type="button"
+            onClick={() => dispatch(fetchProjects())}
+          >
+            Try again
+          </button>
+        </div>
+      )}
+
+      {/* Project gallery */}
       <div className={styles.gallery}>
         {filteredProjects.map((project) => (
           <ProjectCard key={project.id} project={project} index={projects.indexOf(project)} />
@@ -73,11 +102,11 @@ function Projects() {
 
       {/* Empty state */}
 
-      {filteredProjects.length === 0 && (
+      {status === "succeeded" && filteredProjects.length === 0 && (
         <div className={styles.emptyState}>
           <p>No projects found in this category.</p>
 
-          <button type="button" onClick={() => setActiveCategory("All")}>
+          <button type="button" onClick={() => dispatch(setActiveCategory("All"))}>
             View all projects
           </button>
         </div>

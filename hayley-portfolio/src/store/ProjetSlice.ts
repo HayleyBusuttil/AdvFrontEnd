@@ -23,10 +23,22 @@ const initialState: ProjectsState = {
 };
 
 export const fetchProjects = createAsyncThunk(
-    "projects/fetchProjects",
-    async () => {
-        return await getProjects();
+  "projects/fetchProjects",
+  async () => {
+    return await getProjects();
+  },
+  {
+    condition: (_, { getState }) => {
+      const state = getState() as {
+        projects: ProjectsState;
+      };
+
+      return (
+        state.projects.status !== "loading" &&
+        state.projects.status !== "succeeded"
+      );
     },
+  },
 );
 
 const projectsSlice = createSlice({
