@@ -83,6 +83,47 @@
     color: var(--hero-title);
 }
 
+/* Project actions */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 30px;
+}
+
+/* Live project button */
+.liveButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 14px 24px;
+    border: 1px solid var(--hero-title);
+    border-radius: 50px;
+    background: var(--hero-title);
+    color: var(--accent-contrast);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.liveButton:hover {
+    background: transparent;
+    color: var(--hero-title);
+}
+
+.liveButton:focus-visible {
+    outline: 2px solid var(--hero-title);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .liveButton {
+        transition: none;
+    }
+}
+
 @media (max-width: 768px) {
     .page {
         padding: calc(var(--nav-height) + 30px) 5% 50px;

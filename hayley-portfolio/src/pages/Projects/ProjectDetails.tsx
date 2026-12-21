@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { projects } from "../../data/projects";
 import styles from "./ProjectDetails.module.css";
 
@@ -43,6 +43,19 @@ function ProjectDetails() {
                         <span key={technology}>{technology}</span>
                     ))}
                 </div>
+                {project.liveURL && (
+                    <div className={styles.actions}>
+                        <a
+                            href={project.liveURL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.liveButton}
+                        >
+                            View Live Project
+                            <ArrowUpRight size={18} aria-hidden="true" />
+                        </a>
+                    </div>
+                )}
             </header>
 
             <div className={styles.preview}>

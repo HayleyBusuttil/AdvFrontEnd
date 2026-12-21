@@ -7,6 +7,7 @@ export interface Project {
   description: string;
   technologies: string[];
   image?: string;
+  liveURL?: string;
   featured: boolean;
 }
 
@@ -27,6 +28,7 @@ export const projects: Project[] = [
     description:
       "An atmospheric adventure game website concept focused on mystery, exploration and storytelling.",
     technologies: ["Figma", "UI/UX", "Prototyping"],
+    liveURL: "https://antheamuscat.github.io/lost-in-the-woods/",
     featured: true,
   },
   {

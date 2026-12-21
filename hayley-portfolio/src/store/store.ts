@@ -1,10 +1,12 @@
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import themeReducer from "./themeSlice";
 import contactReducer from "./contactSlice";
+import projectsReducer from "./ProjetSlice";
 
 const rootReducer = combineReducers({
   theme: themeReducer,
   contact: contactReducer,
+  projects: projectsReducer,
 });
 
 export type RootState = ReturnType<typeof rootReducer>;
