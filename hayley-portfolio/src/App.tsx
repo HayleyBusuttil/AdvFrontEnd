@@ -27,13 +27,21 @@ const pageTitles: Record<string, string> = {
   "/contact": "Contact",
 };
 
+const ProjectDetails = lazy(
+  () => import("./pages/Projects/ProjectDetails"),
+);
+
 function App() {
   useScrollToTop();
   const { pathname, hash } = useLocation();
   const previousLocation = useRef({ pathname, hash });
 
   useEffect(() => {
-    document.title = `${pageTitles[pathname] ?? "Page Not Found"} | Hayley Busuttil`;
+    const pageTitle = pathname.startsWith("/projects/")
+      ? "Project Details"
+      : pageTitles[pathname] ?? "Page Not Found";
+
+    document.title = `${pageTitle} | Hayley Busuttil`;
 
     if (previousLocation.current.pathname !== pathname || previousLocation.current.hash !== hash) {
       const focusTarget = hash
@@ -64,10 +72,12 @@ function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
-            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/projects">
+              <Route index element={<ProjectsPage />} />
+              <Route path=":projectId" element={<ProjectDetails />} />
+            </Route>
             <Route path="/journey" element={<JourneyPage />} />
             <Route path="/contact" element={<ContactPage />} />
-            {/* Any URL that matched nothing above */}
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>

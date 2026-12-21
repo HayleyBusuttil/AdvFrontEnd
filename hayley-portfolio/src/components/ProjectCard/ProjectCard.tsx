@@ -12,7 +12,11 @@ interface ProjectCardProps {
 function ProjectCard({ project, index }: ProjectCardProps) {
   return (
     <article className={styles.card}>
-      <Link to="/projects" className={styles.preview}>
+      <Link
+        to={`/projects/${project.id}`}
+        className={styles.preview}
+        aria-label={`View ${project.title} project details`}
+      >
         {project.image ? (
           <img src={project.image} alt={`${project.title} project preview`} loading="lazy" />
         ) : (
