@@ -1,3 +1,7 @@
+import chefnotesImage from "../assets/images/projects/chefnotes.webp";
+import nibblebuddyImage from "../assets/images/projects/nibblebuddy.webp";
+import lostInTheWoodsImage from "../assets/images/projects/lost-in-the-woods.webp";
+
 export type ProjectCategory = "Web Development" | "UI/UX Design" | "Creative Technology";
 
 export interface Project {
@@ -15,6 +19,7 @@ export const projects: Project[] = [
   {
     id: "lost-in-the-woods",
     title: "Lost in the Woods",
+    image: lostInTheWoodsImage,
     category: "UI/UX Design",
     description:
       "An atmospheric adventure game website concept focused on mystery, exploration and storytelling.",
@@ -31,9 +36,10 @@ export const projects: Project[] = [
     technologies: ["Unity", "XR", "Training Design"],
     featured: true,
   },
-    {
+  {
     id: "chefnotes",
     title: "ChefNotes",
+    image: chefnotesImage,
     category: "Web Development",
     description:
       "A recipe app that keeps all your recipes in one place: browse, search, add your own and cook step by step.",
@@ -44,6 +50,7 @@ export const projects: Project[] = [
   {
     id: "nibblebuddy",
     title: "NibbleBuddy",
+    image: nibblebuddyImage,
     category: "Creative Technology",
     description:
       "A dashboard for a smart IoT cat feeder that recognises each cat, tracks food freshness and logs every visit.",
