@@ -13,15 +13,6 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: "ecommerce-ux",
-    title: "E-Commerce UX",
-    category: "Web Development",
-    description:
-      "Exploring guided, exploratory and hybrid interaction models in e-commerce web applications.",
-    technologies: ["React", "TypeScript", "UX Research"],
-    featured: true,
-  },
-  {
     id: "lost-in-the-woods",
     title: "Lost in the Woods",
     category: "UI/UX Design",
@@ -40,5 +31,24 @@ export const projects: Project[] = [
     technologies: ["Unity", "XR", "Training Design"],
     featured: true,
   },
-  //need to find teh actual code.. placholders so far
+    {
+    id: "chefnotes",
+    title: "ChefNotes",
+    category: "Web Development",
+    description:
+      "A recipe app that keeps all your recipes in one place: browse, search, add your own and cook step by step.",
+    technologies: ["Vue", "JavaScript", "CSS"],
+    liveURL: "https://hayleybusuttil.github.io/chefnotes/",
+    featured: true,
+  },
+  {
+    id: "nibblebuddy",
+    title: "NibbleBuddy",
+    category: "Creative Technology",
+    description:
+      "A dashboard for a smart IoT cat feeder that recognises each cat, tracks food freshness and logs every visit.",
+    technologies: ["HTML", "Tailwind CSS", "JavaScript", "IoT"],
+    liveURL: "https://hayleybusuttil.github.io/nibblebuddy/",
+    featured: true,
+  },
 ];
