@@ -8,7 +8,7 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import ProjectCard from "../../components/ProjectCard/ProjectCard";
-import { projects } from "../../data/projects";
+import { useAppSelector } from "../../store/hooks";
 
 import styles from "./FeaturedProjects.module.css";
 
@@ -17,7 +17,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 function FeaturedProjects() {
   const sectionRef = useRef<HTMLElement>(null);
   const galleryRef = useRef<HTMLDivElement>(null);
-
+  const projects = useAppSelector((state) => state.projects.items);
   const featuredProjects = projects.filter((project) => project.featured);
 
   /* Scroll reveal */
