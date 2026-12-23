@@ -1,7 +1,7 @@
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import themeReducer from "./themeSlice";
 import contactReducer from "./contactSlice";
-import projectsReducer from "./ProjetSlice";
+import projectsReducer from "./projectsSlice";
 
 const rootReducer = combineReducers({
   theme: themeReducer,

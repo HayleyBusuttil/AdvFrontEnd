@@ -11,7 +11,7 @@ import HomePage from "./pages/Home/HomePage";
 import { useScrollToTop } from "./hooks/useScrollToTop";
 
 import { useAppDispatch } from "./store/hooks";
-import { fetchProjects } from "./store/ProjetSlice";
+import { fetchProjects } from "./store/projectsSlice";
 
 // Route-level code splitting: each page below becomes its own JS file
 // and is only downloaded when the user visits that route.

@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useEffect } from "react";
 
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
-import { fetchProjects, setSelectedProject } from "../../store/ProjetSlice";
+import { fetchProjects, setSelectedProject } from "../../store/projectsSlice";
 
 import styles from "./ProjectDetails.module.css";
 

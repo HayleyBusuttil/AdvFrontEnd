@@ -2,8 +2,8 @@ import ProjectCard from "../../components/ProjectCard/ProjectCard";
 import styles from "./Projects.module.css";
 
 import {useAppDispatch, useAppSelector} from "../../store/hooks";
-import {fetchProjects, setActiveCategory,} from "../../store/ProjetSlice";
-import type { FilterCategory } from "../../store/ProjetSlice";
+import {fetchProjects, setActiveCategory,} from "../../store/projectsSlice";
+import type { FilterCategory } from "../../store/projectsSlice";
 
 const categories: FilterCategory[] = [
   "All",
