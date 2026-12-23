@@ -393,7 +393,7 @@
  */
 @media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
   .track {
-    height: 280vh; /* extra scroll: animation first, then the next section slides over */
+    height: 250vh; /* extra scroll for the animation and the next section sliding over */
     margin-bottom: -100vh;
   }
 

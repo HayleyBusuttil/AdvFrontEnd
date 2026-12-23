@@ -134,3 +134,15 @@
     display: block;
   }
 }
+
+/*
+ * Desktop: rounded top corners and a soft shadow, so this section reads as a
+ * card sliding up over the sticky hero (see the scroll animation in Hero.tsx).
+ * Same media query as the hero's sticky effect.
+ */
+@media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
+  .introduction {
+    border-radius: 40px 40px 0 0;
+    box-shadow: 0 -20px 60px rgb(39 30 36 / 0.08);
+  }
+}
