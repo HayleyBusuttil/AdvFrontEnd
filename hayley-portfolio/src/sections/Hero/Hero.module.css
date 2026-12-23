@@ -382,6 +382,29 @@
   }
 }
 
+/*
+ * Sticky scroll effect (desktop and tablet only)
+ * .track is taller than the screen, and the hero inside it is sticky, so the
+ * hero stays in place while the user scrolls through the extra track height.
+ * That scroll drives the GSAP animation in Hero.tsx.
+ * The negative margin-bottom pulls the next section (Introduction) up, so it
+ * slides OVER the hero instead of pushing it off the screen.
+ * Keep this media query in sync with gsap.matchMedia() in Hero.tsx.
+ */
+@media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
+  .track {
+    height: 280vh; /* extra scroll: animation first, then the next section slides over */
+    margin-bottom: -100vh;
+  }
+
+  .hero {
+    position: sticky;
+    top: var(--nav-height);
+    height: calc(100vh - var(--nav-height));
+    min-height: 0;
+  }
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .decorations * {
