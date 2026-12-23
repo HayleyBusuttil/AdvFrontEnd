@@ -23,7 +23,7 @@ export const projects: Project[] = [
     category: "UI/UX Design",
     description:
       "An atmospheric adventure game website concept focused on mystery, exploration and storytelling.",
-    technologies: ["Figma", "UI/UX", "Prototyping"],
+    technologies: ["React", "UI/UX", "Figma"],
     liveURL: "https://antheamuscat.github.io/lost-in-the-woods/",
     featured: true,
   },
