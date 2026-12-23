@@ -2,7 +2,6 @@ import preview from "../../../.storybook/preview";
 
 import ProjectCard from "./ProjectCard";
 import { projects } from "../../data/projects";
-import sampleImage from "../../assets/images/malta-scrapbook.png";
 
 const meta = preview.meta({
   title: "Components/ProjectCard",
@@ -23,14 +22,14 @@ const meta = preview.meta({
 });
 
 // Default: no image, so the placeholder with the title shows
-export const Default = meta.story();
-
-// Different props: a project with an image
-export const WithImage = meta.story({
+export const Default = meta.story({
   args: {
-    project: { ...projects[0], image: sampleImage },
+    project: { ...projects[0], image: undefined },
   },
 });
+
+// Different props: a project with an image (Lost in the Woods has a screenshot)
+export const WithImage = meta.story();
 
 // Different props: another category and position in the list
 export const CreativeTechnology = meta.story({
@@ -57,9 +56,6 @@ export const LongContent = meta.story({
 
 // Hover state: image zoom and arrow animation
 export const Hover = meta.story({
-  args: {
-    project: { ...projects[0], image: sampleImage },
-  },
   parameters: { pseudo: { hover: true } },
 });
 

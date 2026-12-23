@@ -1,4 +1,5 @@
 import ProjectCard from "../../components/ProjectCard/ProjectCard";
+import ProjectFilters from "../../components/ProjectFilters/ProjectFilters";
 import styles from "./Projects.module.css";
 
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
@@ -12,6 +13,8 @@ const categories: FilterCategory[] = [
   "Creative Technology",
 ];
 
+// Projects is the container: it reads the projects and the selected filter from
+// Redux and passes them down to presentational components (ProjectFilters, ProjectCard).
 function Projects() {
   const dispatch = useAppDispatch();
 
@@ -44,21 +47,12 @@ function Projects() {
         Each project represents an opportunity to learn, experiment and bring an idea to life.
       </p>
 
-      {/* Project filters */}
-
-      <div className={styles.filters} role="group" aria-label="Filter projects by category">
-        {categories.map((category) => (
-          <button
-            key={category}
-            type="button"
-            className={`${styles.filterButton} ${activeCategory === category ? styles.active : ""}`}
-            onClick={() => dispatch(setActiveCategory(category))}
-            aria-pressed={activeCategory === category}
-          >
-            {category}
-          </button>
-        ))}
-      </div>
+      {/* Project filters: clicking one saves the new category in Redux */}
+      <ProjectFilters
+        categories={categories}
+        activeCategory={activeCategory}
+        onSelect={(category) => dispatch(setActiveCategory(category))}
+      />
 
       {/* Results counter */}
 

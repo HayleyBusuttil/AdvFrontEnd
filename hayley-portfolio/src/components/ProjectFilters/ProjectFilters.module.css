@@ -1,0 +1,65 @@
+/*
+ * Category filter buttons for the Projects page.
+ * Moved here from Projects.module.css together with the ProjectFilters component.
+ */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.filterButton {
+  padding: 12px 22px;
+  background: transparent;
+  color: var(--hero-title);
+  border: 1px solid var(--line);
+  border-radius: 50px;
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.filterButton:hover {
+  border-color: var(--hero-title);
+  background: var(--surface);
+}
+
+/* Selected filter */
+.filterButton.active {
+  background: var(--hero-title);
+  color: var(--accent-contrast);
+  border-color: var(--hero-title);
+}
+
+/* Keyboard accessibility */
+.filterButton:focus-visible {
+  outline: 2px solid var(--hero-title);
+  outline-offset: 4px;
+}
+
+/* Smaller buttons on mobile */
+@media (max-width: 768px) {
+  .filters {
+    gap: 8px;
+    margin-bottom: 25px;
+  }
+
+  .filterButton {
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .filterButton {
+    transition: none;
+  }
+}
