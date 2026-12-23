@@ -2,10 +2,10 @@ import { useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
 
-import { useAppDispatch, useAppSelector } from "../../store/hooks"; 
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { resetContactStatus, submitContact } from "../../store/contactSlice";
-import { validateContact } from "../../utils/validateContact"; 
-import type { ContactFormErrors } from "../../utils/validateContact"; 
+import { validateContact } from "../../utils/validateContact";
+import type { ContactFormErrors } from "../../utils/validateContact";
 import styles from "./ContactForm.module.css";
 
 const emptyForm = { name: "", email: "", subject: "", message: "" };
@@ -18,13 +18,13 @@ function ContactForm() {
   const [formData, setFormData] = useState(emptyForm);
   const [errors, setErrors] = useState<ContactFormErrors>({});
 
-  const isSending = status === "loading"; 
+  const isSending = status === "loading";
 
   const handleChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = event.target;
     setFormData((previous) => ({ ...previous, [name]: value }));
-    setErrors((previous) => ({ ...previous, [name]: undefined })); 
-    if (status !== "idle") dispatch(resetContactStatus()); 
+    setErrors((previous) => ({ ...previous, [name]: undefined }));
+    if (status !== "idle") dispatch(resetContactStatus());
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {

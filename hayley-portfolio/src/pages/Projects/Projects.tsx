@@ -1,8 +1,8 @@
 import ProjectCard from "../../components/ProjectCard/ProjectCard";
 import styles from "./Projects.module.css";
 
-import {useAppDispatch, useAppSelector} from "../../store/hooks";
-import {fetchProjects, setActiveCategory,} from "../../store/projectsSlice";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import { fetchProjects, setActiveCategory } from "../../store/projectsSlice";
 import type { FilterCategory } from "../../store/projectsSlice";
 
 const categories: FilterCategory[] = [
@@ -15,21 +15,13 @@ const categories: FilterCategory[] = [
 function Projects() {
   const dispatch = useAppDispatch();
 
-  const projects = useAppSelector(
-    (state) => state.projects.items,
-  );
+  const projects = useAppSelector((state) => state.projects.items);
 
-  const activeCategory = useAppSelector(
-    (state) => state.projects.activeCategory,
-  );
+  const activeCategory = useAppSelector((state) => state.projects.activeCategory);
 
-  const status = useAppSelector(
-    (state) => state.projects.status,
-  );
+  const status = useAppSelector((state) => state.projects.status);
 
-  const error = useAppSelector(
-    (state) => state.projects.error,
-  );
+  const error = useAppSelector((state) => state.projects.error);
 
   const filteredProjects = projects.filter(
     (project) => activeCategory === "All" || project.category === activeCategory,
@@ -76,18 +68,13 @@ function Projects() {
         </span>
       </div>
 
-      {(status === "idle" || status === "loading") && (
-        <p role="status">Loading projects...</p>
-      )}
+      {(status === "idle" || status === "loading") && <p role="status">Loading projects...</p>}
 
       {status === "failed" && (
         <div className={styles.emptyState}>
           <p role="alert">{error}</p>
 
-          <button
-            type="button"
-            onClick={() => dispatch(fetchProjects())}
-          >
+          <button type="button" onClick={() => dispatch(fetchProjects())}>
             Try again
           </button>
         </div>

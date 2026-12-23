@@ -29,9 +29,7 @@ const pageTitles: Record<string, string> = {
   "/contact": "Contact",
 };
 
-const ProjectDetails = lazy(
-  () => import("./pages/Projects/ProjectDetails"),
-);
+const ProjectDetails = lazy(() => import("./pages/Projects/ProjectDetails"));
 
 function App() {
   useScrollToTop();
@@ -41,7 +39,7 @@ function App() {
   useEffect(() => {
     const pageTitle = pathname.startsWith("/projects/")
       ? "Project Details"
-      : pageTitles[pathname] ?? "Page Not Found";
+      : (pageTitles[pathname] ?? "Page Not Found");
 
     document.title = `${pageTitle} | Hayley Busuttil`;
 
@@ -60,9 +58,9 @@ function App() {
 
   const dispatch = useAppDispatch();
 
-useEffect(() => {
-  dispatch(fetchProjects());
-}, [dispatch]);
+  useEffect(() => {
+    dispatch(fetchProjects());
+  }, [dispatch]);
 
   return (
     <ThemeProvider>
