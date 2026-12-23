@@ -1,0 +1,4 @@
+/* Push the page below the fixed navbar (the home page does the same in HomePage.module.css) */
+.page {
+  padding-top: var(--nav-height);
+}

@@ -8,7 +8,15 @@ import ContactForm from "../../components/ContactForm/ContactForm";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-function ContactCTA() {
+interface ContactProps {
+  // The section is an h2 on the home page, but the main h1 on the Contact page
+  // (every page needs exactly one h1 for screen readers and SEO).
+  headingLevel?: "h1" | "h2";
+}
+
+function ContactCTA({ headingLevel = "h2" }: ContactProps) {
+  const Heading = headingLevel; // a tag name stored in a variable can be used as a JSX tag
+
   const sectionRef = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -55,11 +63,11 @@ function ContactCTA() {
       {/* Main content */}
       <div className={styles.content}>
         <div className={styles.textContent}>
-          <h2 id="contact-heading" className={`${styles.heading} ${styles.reveal}`}>
+          <Heading id="contact-heading" className={`${styles.heading} ${styles.reveal}`}>
             Let's create
             <em>something</em>
             <em>together.</em>
-          </h2>
+          </Heading>
 
           <p className={`${styles.description} ${styles.reveal}`}>
             Have a project in mind, an opportunity to share, or simply want to connect? I'd love to

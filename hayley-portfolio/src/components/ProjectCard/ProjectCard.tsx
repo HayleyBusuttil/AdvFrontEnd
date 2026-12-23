@@ -7,9 +7,14 @@ import styles from "./ProjectCard.module.css";
 interface ProjectCardProps {
   project: Project;
   index: number;
+  // h3 under the "Featured Projects" h2 on the home page,
+  // h2 on the Projects page where the page title is the h1
+  headingLevel?: "h2" | "h3";
 }
 
-function ProjectCard({ project, index }: ProjectCardProps) {
+function ProjectCard({ project, index, headingLevel = "h3" }: ProjectCardProps) {
+  const Heading = headingLevel;
+
   return (
     <article className={styles.card}>
       <Link
@@ -34,7 +39,7 @@ function ProjectCard({ project, index }: ProjectCardProps) {
         <span>{project.category}</span>
       </div>
 
-      <h3 className={styles.title}>{project.title}</h3>
+      <Heading className={styles.title}>{project.title}</Heading>
 
       <p className={styles.description}>{project.description}</p>
 

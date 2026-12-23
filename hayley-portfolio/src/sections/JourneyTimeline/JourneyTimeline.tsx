@@ -12,7 +12,16 @@ import styles from "../JourneyTimeline/JourneyRimeline.module.css";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-function JourneyTimeline() {
+interface JourneyTimelineProps {
+  // h2 on the home page, h1 on the Journey page (one h1 per page)
+  headingLevel?: "h1" | "h2";
+}
+
+function JourneyTimeline({ headingLevel = "h2" }: JourneyTimelineProps) {
+  const Heading = headingLevel;
+  // Item titles sit one level below the section heading, so no level is skipped
+  const ItemHeading = headingLevel === "h1" ? "h2" : "h3";
+
   const sectionRef = useRef<HTMLElement>(null);
   const [activeId, setActiveId] = useState<string | null>(journeyItems[0].id);
   const toggleItem = (id: string) => {
@@ -56,10 +65,10 @@ function JourneyTimeline() {
       <div className={styles.content}>
         {/* Section introduction */}
         <div className={`${styles.introduction} ${styles.reveal}`}>
-          <h2 id="journey-heading" className={styles.heading}>
+          <Heading id="journey-heading" className={styles.heading}>
             Always
             <em>becoming.</em>
-          </h2>
+          </Heading>
 
           <p>Every experience has shaped the way I think, design and develop.</p>
 
@@ -101,7 +110,7 @@ function JourneyTimeline() {
                       {item.period}
                     </span>
 
-                    <h3>{item.title}</h3>
+                    <ItemHeading>{item.title}</ItemHeading>
 
                     <span className={styles.organisation}>{item.organisation}</span>
                   </div>

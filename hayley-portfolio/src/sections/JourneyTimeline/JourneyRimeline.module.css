@@ -145,6 +145,8 @@
   color: var(--hero-title);
 }
 
+/* h2 on the Journey page, h3 on the home page */
+.itemHeading h2,
 .itemHeading h3 {
   margin: 10px 0 5px;
   font-family: var(--font-primary);

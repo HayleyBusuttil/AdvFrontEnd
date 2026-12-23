@@ -77,7 +77,12 @@ function Projects() {
       {/* Project gallery */}
       <div className={styles.gallery}>
         {filteredProjects.map((project) => (
-          <ProjectCard key={project.id} project={project} index={projects.indexOf(project)} />
+          <ProjectCard
+            key={project.id}
+            project={project}
+            index={projects.indexOf(project)}
+            headingLevel="h2"
+          />
         ))}
       </div>
 
