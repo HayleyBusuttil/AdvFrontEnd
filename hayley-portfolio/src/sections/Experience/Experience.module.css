@@ -135,16 +135,6 @@
   transform: rotate(-8deg);
 }
 
-/* Footer */
-.footer {
-  margin-top: 35px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--hero-title);
-}
-
 /* Responsive layout */
 @media (max-width: 1024px) {
   .experienceItem {

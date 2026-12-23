@@ -1,14 +1,10 @@
 :root {
   /* Typography */
   --font-primary: "Manrope", sans-serif;
-  --font-secondary: "Instrument Serif", serif;
   --font-mono: "DM Mono", monospace;
 
   /* Colors */
-  --color-cream: #f9f5f1;
-  --color-blush: #e9d5d8;
   --colour-mauve: #af7c89;
-  --colour-burgundy: #713449;
   --colour-plum: #271e24;
 
   /*Navigation*/
