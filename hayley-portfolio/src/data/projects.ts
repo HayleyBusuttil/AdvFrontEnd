@@ -2,6 +2,7 @@ import chefnotesImage from "../assets/images/projects/chefnotes.webp";
 import nibblebuddyImage from "../assets/images/projects/nibblebuddy.webp";
 import lostInTheWoodsImage from "../assets/images/projects/lost-in-the-woods.webp";
 import studynestImage from "../assets/images/projects/studynest.webp";
+import printtechImage from "../assets/images/projects/printtech-vr.webp";
 
 export type ProjectCategory = "Web Development" | "UI/UX Design" | "Creative Technology";
 
@@ -13,6 +14,7 @@ export interface Project {
   technologies: string[];
   image?: string;
   liveURL?: string;
+  linkLabel?: string; // button text for liveURL; defaults to "View Live Project"
   featured: boolean;
 }
 
@@ -42,10 +44,13 @@ export const projects: Project[] = [
   {
     id: "printtech-vr",
     title: "PrintTech VR",
+    image: printtechImage,
     category: "Creative Technology",
     description:
-      "A virtual reality training application concept designed to teach users how to operate a 3D printer.",
+      "A VR training simulation built in Unity that walks users through operating a Bambu Lab A1 3D printer, with interactive controls and live print progress.",
     technologies: ["Unity", "XR", "Training Design"],
+    liveURL: "https://youtu.be/BcIgEJ7Dx4A",
+    linkLabel: "Watch Gameplay", // a VR game can't run in the browser, so this links to a video
     featured: true,
   },
   {

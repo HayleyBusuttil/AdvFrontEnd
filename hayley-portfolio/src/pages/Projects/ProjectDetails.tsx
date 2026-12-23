@@ -89,7 +89,7 @@ function ProjectDetails() {
               rel="noopener noreferrer"
               className={styles.liveButton}
             >
-              View Live Project
+              {project.linkLabel ?? "View Live Project"}
               <ArrowUpRight size={18} aria-hidden="true" />
             </a>
           </div>
