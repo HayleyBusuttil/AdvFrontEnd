@@ -1,6 +1,7 @@
 import chefnotesImage from "../assets/images/projects/chefnotes.webp";
 import nibblebuddyImage from "../assets/images/projects/nibblebuddy.webp";
 import lostInTheWoodsImage from "../assets/images/projects/lost-in-the-woods.webp";
+import studynestImage from "../assets/images/projects/studynest.webp";
 
 export type ProjectCategory = "Web Development" | "UI/UX Design" | "Creative Technology";
 
@@ -25,6 +26,17 @@ export const projects: Project[] = [
       "An atmospheric adventure game website concept focused on mystery, exploration and storytelling.",
     technologies: ["React", "UI/UX", "Figma"],
     liveURL: "https://antheamuscat.github.io/lost-in-the-woods/",
+    featured: true,
+  },
+  {
+    id: "studynest",
+    title: "StudyNest",
+    image: studynestImage,
+    category: "Web Development",
+    description:
+      "A calm study hub for students: modules, deadlines with countdowns, notes and a focus timer, all saved in the browser.",
+    technologies: ["React", "React Router", "JavaScript", "Vite"],
+    liveURL: "https://hayleybusuttil.github.io/StudyNest/",
     featured: true,
   },
   {
