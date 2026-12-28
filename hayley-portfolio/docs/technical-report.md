@@ -1,4 +1,6 @@
-# Technical Report — Task 3: Optimised State Architecture
+# Technical Report 
+
+## Task 3: Optimised State Architecture
 
 ### Redux Store Architecture
 The application uses Redux Toolkit to centralise global state management. The store is divided into three slices, each responsible for a specific application feature:
@@ -74,3 +76,20 @@ This architecture improves component reusability, maintainability, independent t
 - Screenshot of the Projects container implementation. 
 - Screenshot of ProjectFilters receiving typed props.
 - Screenshot of ProjectFilters in Storybook.
+
+## Task 8: Scalable, Accessible and Production-Ready Application
+### Accessibility 
+#### Colour Contrast
+During the accessibility review, the original contact form error colour was identified as having insufficient contrast when the portfolio was in dark mode. 
+
+Theme-specific error colours were introduced using CSS custom properties to improve readability while maintaining consistency with the portfolio's light and dark themes. 
+
+### Browser Autofill 
+Browser Autofill styling was overriding the application's theme, resulting in inconsistent input backgrounds. 
+Custom autofill styling was introduced using theme variables to maintain consistent background and text colours in supported browsers without disabiling autofill functionality. 
+
+### Supporting Evidence
+- Screenshot of light mode validation.
+- Screenshot of dark mode validation.
+- Screenshot of autofill styling.
+- Colour contrast verification

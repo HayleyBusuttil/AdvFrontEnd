@@ -12,6 +12,7 @@
   --hero-title: #713449;
   --accent-contrast: #f9f5f1;
   --line: rgba(39, 30, 36, 0.2);
+  --error-color: #b3261e;
 }
 
 [data-theme="dark"] {
@@ -27,4 +28,5 @@
   --hero-title: #d6a5b5;
   --accent-contrast: #271e24;
   --line: rgba(249, 245, 241, 0.2);
+  --error-color: #ff5543;
 }

@@ -101,9 +101,9 @@
 }
 
 .error {
-  margin: 0;
-  font-size: 13px;
-  color: #b3261e;
+    margin: 0;
+    font-size: 13px;
+    color: var(--error-color);
 }
 
 .success {
@@ -117,12 +117,22 @@
 }
 
 .field [aria-invalid="true"] {
-  border-bottom-color: #b3261e;
+    border-bottom-color: var(--error-color);
 }
 
 .submitButton:disabled {
   opacity: 0.6;
   cursor: wait;
+}
+
+/* Browser autofill */
+.field input:-webkit-autofill,
+.field input:-webkit-autofill:hover,
+.field input:-webkit-autofill:focus,
+.field input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px var(--cream) inset;
+    -webkit-text-fill-color: var(--ink);
+    caret-color: var(--ink);
 }
 
 @media (max-width: 768px) {
