@@ -1,48 +1,53 @@
 import { useState } from "react";
-import type { ChangeEvent, FormEvent } from "react";
+import type { ChangeEvent, SubmitEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
 
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
-import { resetContactStatus, submitContact } from "../../store/contactSlice";
+import { setContactField, submitContact, } from "../../store/contactSlice";
+
+import type { ContactFormValues } from "../../services/contactService";
 import { validateContact } from "../../utils/validateContact";
 import type { ContactFormErrors } from "../../utils/validateContact";
 import styles from "./ContactForm.module.css";
 
-const emptyForm = { name: "", email: "", subject: "", message: "" };
 
 function ContactForm() {
   const dispatch = useAppDispatch();
   const status = useAppSelector((state) => state.contact.status);
   const error = useAppSelector((state) => state.contact.error);
+  const formData = useAppSelector((state) => state.contact.values);
 
-  const [formData, setFormData] = useState(emptyForm);
   const [errors, setErrors] = useState<ContactFormErrors>({});
 
   const isSending = status === "loading";
 
   const handleChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = event.target;
-    setFormData((previous) => ({ ...previous, [name]: value }));
-    setErrors((previous) => ({ ...previous, [name]: undefined }));
-    if (status !== "idle") dispatch(resetContactStatus());
+    dispatch(
+      setContactField({
+        name: name as keyof ContactFormValues,
+        value,
+      }),
+    );
+    setErrors((previous) => ({
+      ...previous,
+      [name]: undefined,
+    }));
   };
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-
     const validationErrors = validateContact(formData);
-    setErrors(validationErrors);
 
+    setErrors(validationErrors);
     const firstInvalid = Object.keys(validationErrors)[0];
+
     if (firstInvalid) {
-      document.getElementById(firstInvalid)?.focus(); // move keyboard users to the problem
+      document.getElementById(firstInvalid)?.focus();
       return;
     }
 
-    const result = await dispatch(submitContact(formData));
-    if (submitContact.fulfilled.match(result)) {
-      setFormData(emptyForm);
-    }
+    await dispatch(submitContact(formData));
   };
 
   return (

@@ -33,13 +33,14 @@ describe("ContactForm", () => {
     expect(sendContactMessage).not.toHaveBeenCalled();
   });
 
-  it("keeps inputs controlled (typing updates the value)", async () => {
+  it("updates the Redux store when a user types", async () => {
     const user = userEvent.setup();
-    renderWithProviders(<ContactForm />);
+    const { store } = renderWithProviders(<ContactForm />);
 
-    await user.type(screen.getByLabelText("Subject"), "Job offer");
+    await user.type(screen.getByLabelText("Subject"),"Job offer",);
 
-    expect(screen.getByLabelText("Subject")).toHaveValue("Job offer");
+    expect(screen.getByLabelText("Subject")).toHaveValue("Job offer",);
+    expect(store.getState().contact.values.subject).toBe("Job offer",);
   });
 
   it("sends valid data and shows the success message", async () => {

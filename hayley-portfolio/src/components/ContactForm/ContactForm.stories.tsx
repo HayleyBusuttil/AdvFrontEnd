@@ -2,6 +2,7 @@ import preview from "../../../.storybook/preview";
 import { expect } from "storybook/test";
 
 import ContactForm from "./ContactForm";
+import { emptyContactForm } from "../../store/contactSlice";
 
 const meta = preview.meta({
   title: "Components/ContactForm",
@@ -45,7 +46,7 @@ export const Filled = meta.story({
 // Disabled state: while sending, inputs and button are disabled
 export const Sending = meta.story({
   parameters: {
-    redux: { contact: { status: "loading", error: null } },
+    redux: {contact: {values: emptyContactForm, status: "loading", error: null},},
   },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("button", { name: /sending/i })).toBeDisabled();
@@ -56,14 +57,15 @@ export const Sending = meta.story({
 // Success state
 export const Success = meta.story({
   parameters: {
-    redux: { contact: { status: "succeeded", error: null } },
+    redux: {contact: {values: emptyContactForm, status: "succeeded", error: null,},
+  },
   },
 });
 
 // Error state: e.g. Formspree is down
 export const SendFailed = meta.story({
   parameters: {
-    redux: { contact: { status: "failed", error: "Server unavailable. Please try again later." } },
+    redux: { contact: {values: emptyContactForm, status: "failed", error: "Server unavailable. Please try again later."},},
   },
 });
 
