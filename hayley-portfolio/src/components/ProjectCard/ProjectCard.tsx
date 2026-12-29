@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { Project } from "../../data/projects";
 import styles from "./ProjectCard.module.css";
 
+import { memo } from "react";
 interface ProjectCardProps {
   project: Project;
   index: number;
@@ -52,4 +53,4 @@ function ProjectCard({ project, index, headingLevel = "h3" }: ProjectCardProps) 
   );
 }
 
-export default ProjectCard;
+export default memo(ProjectCard);

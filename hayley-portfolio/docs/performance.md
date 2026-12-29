@@ -80,3 +80,15 @@ Evidence: `performance/optimised-lighthouse-1.png` to `-3.png`, the reports `-1.
 In run 1, the Ranked view shows the two visible cards (`ProjectCard key="chefnotes"` 1.5 ms and `ProjectCard key="studynest"` 1.4 ms) as the most expensive components in the commit. That is about **2.9 ms of the 6.9 ms**, more than `Projects` itself (1.5 ms). For each card, "Why did this render?" says **"The parent component rendered."** The card's props (its project data) did not change. The cards only re-rendered because `Projects` re-rendered when the active filter changed in Redux.
 
 Evidence: `performance/baseline-profiler-1.png` to `-3.png`, `performance/baseline-profiler-ranked-1.png` and `performance/baseline-profiler-why.png`.
+
+### Optimised (`React.memo` on `ProjectCard`)
+
+Change: `export default memo(ProjectCard);` in `src/components/ProjectCard/ProjectCard.tsx`. `useCallback` was **not** needed, because `ProjectCard` takes no function props. Its props are a project object from Redux (the same reference when only the filter changes), a number (`index`) and a string (`headingLevel`), so the shallow comparison done by `memo` succeeds.
+
+| Measurement | Run 1 | Run 2 | Run 3 | **Median** | Baseline median | Change |
+| --- | --- | --- | --- | --- | --- | --- |
+| Commit 1 render duration (ms) | 4.1 | 2.4 | 2.5 | **2.5** | 6.9 | **−4.4 ms (−64%)** |
+
+After the change, the Ranked view for commit 1 lists only `Projects` (2.5 ms) and `ProjectFilters` (0.7 ms). The cards no longer appear in the list. In the flame graph, `ProjectCard (Memo)` is greyed out, and the panel says "Did not render on the client during this profiling session".
+
+Evidence: `performance/optimised-profiler-1.png` to `-3.png`, `performance/optimised-profiler-ranked-1.png` and `performance/optimised-profiler-why.png`.
