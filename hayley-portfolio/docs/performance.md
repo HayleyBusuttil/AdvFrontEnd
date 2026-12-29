@@ -49,6 +49,24 @@ Together these two images are about **84%** of the page's 2,723 KiB.
 
 Evidence: `performance/baseline-lighthouse-1.png` to `-3.png`, the full reports `performance/baseline-lighthouse-1.html` to `-3.html`, and `performance/baseline-lighthouse-images.png`.
 
+### Optimised (WebP images, 29 Dec 2026)
+
+| Metric | Run 1 | Run 2 | Run 3 | **Median** | Baseline median | Change |
+| --- | --- | --- | --- | --- | --- | --- |
+| Performance score | 68 | 76 | 69 | **69** | 72 | −3 |
+| First Contentful Paint (s) | 3.6 | 3.8 | 3.7 | **3.7** | 3.5 | +0.2 |
+| Largest Contentful Paint (s) | 4.2 | 4.2 | 4.2 | **4.2** | 4.1 | +0.1 |
+| Total Blocking Time (ms) | 410 | 110 | 370 | **370** | 370 | 0 |
+| Cumulative Layout Shift | 0 | 0 | 0 | **0** | 0 | 0 |
+| Speed Index (s) | 3.6 | 3.9 | 3.7 | **3.7** | 3.5 | +0.2 |
+| Total transfer size (KiB) | 514 | 513 | 514 | **514** | 2,723 | **−81%** |
+
+The "Improve image delivery" estimate dropped from **2,263 KiB to 59 KiB**. The two images on the home page now download **68.7 KiB instead of 2,277 KiB (−97%)**. The remaining 59 KiB is on purpose: the images are kept at about 2× their display size, so they stay sharp on high-density (retina) screens.
+
+**Why the timing metrics did not improve:** Lighthouse reports that the LCP element is the hero heading text (`h1#home-heading > span`), not an image. Its LCP time is mostly "element render delay" (about 1.0–1.4 s). That delay comes from the render-blocking Google Fonts stylesheet (Lighthouse estimates about 1.0–1.7 s) and the GSAP entrance animation of the name. Smaller images can't change either of those. The differences in score, FCP and LCP (±0.2 s, −3 points) are within the run-to-run variation seen in the baseline (scores of 58–73). So they are noise, not a regression.
+
+Evidence: `performance/optimised-lighthouse-1.png` to `-3.png`, the reports `-1.html` to `-3.html`, `performance/optimised-lighthouse-images.png` and `performance/optimised-build-output.png`.
+
 ## React rendering: Projects filter (React DevTools Profiler)
 
 **Interaction:** on `/projects`, record, then click **Web Development → Creative Technology → All**, stop. That gives 3 commits. The measured commit is **commit 1** (the "Web Development" click). Development build (`npm run dev`), as the Profiler needs it.
