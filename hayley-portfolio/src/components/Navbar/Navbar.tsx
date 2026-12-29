@@ -6,8 +6,8 @@ import NavigationMenu from "../NavigationMenu/NavigationMenu";
 
 import styles from "./Navbar.module.css";
 import { useAppSelector } from "../../store/hooks";
-import logoLight from "../../assets/images/Logo_light.png";
-import logoDark from "../../assets/images/Logo_dark.png";
+import logoLight from "../../assets/images/Logo_light.webp";
+import logoDark from "../../assets/images/Logo_dark.webp";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);

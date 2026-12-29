@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight, MapPin } from "lucide-react";
 
-import portrait from "../../assets/images/Hayley_portrait.png";
+import portrait from "../../assets/images/Hayley_portrait.webp";
 import styles from "./AboutIntro.module.css";
 
 function AboutIntro() {

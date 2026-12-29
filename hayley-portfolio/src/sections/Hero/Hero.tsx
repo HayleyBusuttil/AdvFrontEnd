@@ -6,7 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
-import portrait from "../../assets/images/Hayley_portrait.png";
+import portrait from "../../assets/images/Hayley_portrait.webp";
 import styles from "./Hero.module.css";
 
 import { useLenis } from "lenis/react";
