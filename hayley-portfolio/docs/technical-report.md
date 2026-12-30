@@ -77,6 +77,42 @@ This architecture improves component reusability, maintainability, independent t
 - Screenshot of ProjectFilters receiving typed props.
 - Screenshot of ProjectFilters in Storybook.
 
+## Task 5: Testing Strategies
+
+### Unit testing
+Unit testing checks individual pieces of logic in isolation without rendering the user interface. These tests are fast and help identify logic errors early in development.
+
+Vitest was used to implement four tests in validateContact.test.ts, covering empty fields, invalid email addresses, short messages and valid input.
+
+### Component testing
+Component testing checks how individual components render and respond to user interactions.
+
+Vitest, React Testing Library, jest-dom and user-event were used to implement the following tests:
+- ThemeToggle.test.tsx – Two tests verifying that clicking the theme toggle updates the aria-pressed attribute and Redux theme state.
+- ContactForm.test.tsx – Four tests verifying input updates and the display of validation messages.
+React Testing Library locates elements using their roles and labels, helping verify accessibility alongside functionality.
+
+### Integration testing
+Integration testing verifies that different parts of the application work together correctly.
+
+A reusable renderWithProviders function was implemented in test-utils.tsx to render components with a Redux store and MemoryRouter.
+
+Three tests in Navbar.test.tsx verify navigation through React Router. The contact form tests also use the actual contactSlice to verify its integration with Redux.
+
+### The role of Storybook
+Storybook allows components to be developed, previewed and tested independently without running the entire application.
+
+Eight components are documented through approximately 46 stories, covering different states such as default, hover, active, disabled and mobile layouts.
+
+The accessibility addon identifies potential accessibility issues, while addon-vitest runs each story as a smoke test using npm run test:stories. Storybook also provides reusable component documentation.
+
+### Testing applied to this portfolio
+A total of 13 automated tests across four test files were implemented, with all tests passing. These tests run automatically through GitHub Actions before deployment, preventing deployment when tests fail.
+
+GSAP animations and Lenis smooth scrolling were not covered by automated tests because their visual behaviour is difficult to evaluate using jsdom. Instead, visual behaviour was verified manually, with Storybook supporting isolated component verification.
+
+![alt text](image-5.png)
+
 ## Task 8: Scalable, Accessible and Production-Ready Application
 ### Accessibility 
 #### Colour Contrast
