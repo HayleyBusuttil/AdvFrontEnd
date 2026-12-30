@@ -92,3 +92,51 @@ Change: `export default memo(ProjectCard);` in `src/components/ProjectCard/Proje
 After the change, the Ranked view for commit 1 lists only `Projects` (2.5 ms) and `ProjectFilters` (0.7 ms). The cards no longer appear in the list. In the flame graph, `ProjectCard (Memo)` is greyed out, and the panel says "Did not render on the client during this profiling session".
 
 Evidence: `performance/optimised-profiler-1.png` to `-3.png`, `performance/optimised-profiler-ranked-1.png` and `performance/optimised-profiler-why.png`.
+
+## Task 4: Front-End Performance and Security Best Practices
+
+### Performance
+#### 1. Route-level code splitting and lazy loading
+App.tsx uses React.lazy and Suspense to lazy-load the About, Projects, ProjectDetails, Journey, Contact and NotFound pages, with PageLoader displayed while loading.
+
+The production build generates separate JavaScript chunks for these pages, reducing the amount of JavaScript downloaded when initially accessing the portfolio.
+![alt text](image-4.png)
+
+
+Portfolio images, including the portrait and logos, were resized and converted from PNG to WebP. This reduced the combined image size from 2,277 KiB to 69 KiB (97% reduction) and reduced the total page weight by 81% (2,723 → 514 KiB).
+
+The Largest Contentful Paint (LCP) did not improve because the largest content element was text rather than an image.
+
+#### 3. Manual memoisation (and its trade-offs)
+Using memo(ProjectCard) reduced the filter re-render time from 6.9 ms to 2.5 ms. However, memo adds extra prop comparisons and is most effective when props remain unchanged. Therefore, it was only used where the Profiler showed unnecessary re-renders. useCallback was not needed because no functions were passed as props.
+
+#### 4. Manual memoisation vs the React Compiler
+The React Compiler adds memoisation automatically at build time. It was disabled for the assigment purpose so every optimisation is a deliberate, measurable decision.
+
+#### 5. Cleaning up event listeners and animations
+NavigationMenu removes its keydown/pointerdown listeners
+useActiveSection removes scroll/resize listeners
+the Hero calls mm.revert(), and useGSAP reverts animations on unmount
+this prevents memory leaks and duplicate animations
+
+#### 6. Bundle size
+The main JavaScript bundle is 459 kB (154 kB when compressed using gzip).
+
+The bundle size is minimised through three techniques:
+
+- Route-level code splitting, which loads pages only when needed.
+- Tree shaking, which removes unused code from the production build.
+- Minification, which reduces file size by removing unnecessary characters from the code.
+
+### Security
+
+#### 1. Input validation
+Input Validation: validateContact.ts checks required fields, email format and message length, and removes unnecessary spaces. Validation runs on the client, while Formspree also validates on the server.
+
+#### 2. Protection against XSS
+Cross-Site Scripting (XSS) occurs when someone attempts to inject malicious code into a website. React helps prevent this by automatically treating values displayed within {} as plain text rather than executable code.
+
+The application also avoids dangerouslySetInnerHTML, as this allows HTML to be rendered directly and could create security risks when handling untrusted content.
+
+#### 3. Environment variables
+Environment Variables: The Formspree URL is stored in .env.local, excluded from Git, and configured through GitHub Actions. However, VITE_ variables are visible in the production build, so sensitive keys should never be stored in them.
