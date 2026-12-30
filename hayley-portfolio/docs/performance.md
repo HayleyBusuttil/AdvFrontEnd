@@ -140,3 +140,130 @@ The application also avoids dangerouslySetInnerHTML, as this allows HTML to be r
 
 #### 3. Environment variables
 Environment Variables: The Formspree URL is stored in .env.local, excluded from Git, and configured through GitHub Actions. However, VITE_ variables are visible in the production build, so sensitive keys should never be stored in them.
+
+## Task 7: The two case studies
+## Case Study 1: React Rendering (Projects Filter)
+
+### Problem
+
+The React DevTools Profiler identified unnecessary re-rendering within the Projects page. Whenever a filter was selected, all visible `ProjectCard` components re-rendered because their parent component rendered, even when their props remained unchanged. The project cards accounted for approximately 2.9 ms of the total 6.9 ms rendering time.
+
+### Hypothesis
+
+Wrapping the `ProjectCard` component in `React.memo` should prevent unnecessary re-renders when its props remain unchanged, reducing the overall rendering time of the Projects page.
+
+### Code and commits
+
+The optimisation was implemented by wrapping the exported `ProjectCard` component in `memo`.
+
+**File:** `src/components/ProjectCard/ProjectCard.tsx`
+
+```tsx
+export default memo(ProjectCard);
+```
+
+| Reference | Value |
+|---|---|
+| Implementation commit | `b6669e9` |
+| Baseline tag | `perf-baseline-2` |
+| Optimised tag | `optimised` |
+
+### How to reproduce
+
+The following procedure was used for both the baseline and optimised versions:
+
+1. Run the application using `npm run dev`.
+2. Navigate to the `/projects` page.
+3. Open the React DevTools Profiler.
+4. Start recording.
+5. Select the Web Development, Creative Technology and All filters.
+6. Stop recording and inspect the first commit.
+7. Repeat the process three times and record the median result.
+
+### Before and after
+
+| Measurement | Before | After | Improvement |
+|---|---:|---:|---:|
+| Rendering time | 6.9 ms | 2.5 ms | 64% reduction |
+
+Following the optimisation, unchanged `ProjectCard` components appear greyed out in the Profiler flame graph, indicating that unnecessary re-renders were avoided.
+
+### Outcome and limitations
+
+The results supported the hypothesis, with a 64% reduction in rendering time. However, several limitations were identified:
+
+- Measurements were collected in development mode with React Strict Mode enabled. Production results may differ.
+- The portfolio currently contains only five projects, meaning the performance improvement is unlikely to be noticeable to users.
+- Memoisation introduces additional overhead through prop comparisons.
+
+The optimisation is expected to become more beneficial as the number of projects increases.
+
+### Retained or reverted?
+
+The optimisation was retained because it requires minimal code changes, the component's props remain stable, and the results demonstrate a measurable reduction in unnecessary rendering.
+
+---
+
+## Case Study 2: Loading and Assets (Image Optimisation)
+
+### Problem
+
+An initial Lighthouse performance audit identified 2,263 KiB in potential savings under its image delivery recommendations. Several images were considerably larger than their displayed dimensions.
+
+For example, the logo had an original resolution of 1536 × 1024 pixels but was displayed at only 78 × 52 pixels. Additionally, the portrait occupied 1,090 KiB. Images accounted for approximately 84% of the total page size, making them a significant contributor to the amount of data downloaded.
+
+### Hypothesis
+
+Resizing images to approximately twice their displayed dimensions and converting them from PNG to WebP should reduce the total page size, decrease the amount of downloaded data and improve Largest Contentful Paint (LCP).
+
+### Code and commits
+
+Three optimised WebP image assets were introduced, replacing the original PNG files. The corresponding image imports were updated within the following components:
+
+- `Navbar.tsx`
+- `Hero.tsx`
+- `AboutIntro.tsx`
+
+| Reference | Value |
+|---|---|
+| Implementation commit | `94b510a` |
+| Original image format | PNG |
+| Optimised image format | WebP |
+
+### How to reproduce
+
+The following procedure was used to evaluate the baseline and optimised versions:
+
+1. Open the deployed portfolio in an incognito browser window.
+2. Open Chrome DevTools and navigate to Lighthouse.
+3. Select Navigation mode.
+4. Select Mobile as the device type.
+5. Enable the Performance category and generate the report.
+6. Repeat the audit three times and record the median results.
+
+### Before and after
+
+| Measurement | Before | After | Change |
+|---|---:|---:|---:|
+| Total page size | 2,723 KiB | 514 KiB | −81% |
+| Total image size | 2,277 KiB | 69 KiB | −97% |
+| Lighthouse performance score | 72 | 69 | −3 points |
+| Largest Contentful Paint (LCP) | 4.1 s | 4.2 s | +0.1 s |
+
+### Outcome and limitations
+
+The hypothesis was partially supported. Image optimisation reduced the total image size by 97% and the overall page size by 81%. However, the expected improvement in LCP was not achieved.
+
+Further inspection identified the heading text as the LCP element rather than an image. The render-blocking Google Fonts stylesheet and GSAP animation were identified as potential contributors to its rendering delay.
+
+The following limitations were identified:
+
+- Lighthouse measurements vary between runs, with baseline performance scores ranging between 58 and 73.
+- The reduction in page size did not resolve the primary LCP bottleneck.
+- The small changes in the performance score and LCP are insufficient to establish a meaningful performance regression.
+
+Future improvements could include preloading or self-hosting fonts to reduce font-related rendering delays.
+
+### Retained or reverted?
+
+The optimisation was retained despite the lack of improvement in LCP. The significant reduction in page size was achieved without noticeable loss of image quality. This is particularly beneficial for users accessing the portfolio through mobile data or slower internet connections, as approximately 2.2 MB less data needs to be downloaded.
